@@ -1,0 +1,5 @@
+{% extends "admin/change_list.html" %}
+{% block object-tools-items %}
+{% if has_add_permission %}<li><a href="{% url 'admin:session_v2_create' %}" class="addlink">Create V2 session (draft)</a></li>{% endif %}
+{{ block.super }}
+{% endblock %}

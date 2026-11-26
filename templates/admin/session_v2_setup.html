@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p><a href="{% url 'admin:teachers_session_changelist' %}">Back to sessions</a></p>
+<h1>{{ title }}</h1>
+<p>V2 sessions are saved as upcoming drafts. Booking and automatic assignment are not enabled until Phase 5 is integrated.</p>
+{% if saved %}<p class="success">Draft {{ saved.name }} (ID {{ saved.pk }}) created. No legacy teacher counters changed.</p>{% endif %}
+{% if not saved %}
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+{{ form.non_field_errors }}
+<fieldset class="module aligned"><h2>Session and exam data</h2>
+{% for field in general_fields %}<div class="form-row">{{ field.errors }}{{ field.label_tag }} {{ field }}<div class="help">{{ field.help_text }}</div></div>{% endfor %}
+<p>Exam columns: <code>exam_name, exam_date, morning_students, evening_students</code>. Practical columns: <code>faculty_id, teacher_name</code> (or <code>full_name</code>), <code>duty_hours</code>. Optional <code>pool_1_credits, pool_2_credits</code> override the first-eligible-pool default. Leave both blank for default; use blank for an ineligible pool. Credits must sum to floor(hours/3).</p></fieldset>
+{% for position, fields in groups %}<fieldset class="module" id="pool{{ position }}"><h2>Pool {{ position }}{% if position == 2 %} (split sessions only){% endif %}</h2>
+<table><thead><tr><th>Include category</th><th>Minimum</th><th>Maximum</th></tr></thead><tbody>
+{% for enabled, minimum, maximum in fields %}<tr><td>{{ enabled.errors }}{{ enabled }} {{ enabled.label_tag }}</td><td>{{ minimum.errors }}{{ minimum }}</td><td>{{ maximum.errors }}{{ maximum }}</td></tr>{% endfor %}</tbody></table></fieldset>{% endfor %}
+<p>Preview does not save data. To save after preview, reselect the Excel files; validation runs again using the current teacher roster.</p>
+<div class="submit-row"><button type="submit" name="action" value="preview">Validate and preview</button> <button type="submit" name="action" value="save" class="default">Validate and create draft</button></div></form>
+<script>const type=document.getElementById('id_session_type');const pool=document.getElementById('pool2');function toggle(){pool.hidden=type.value!=='split';pool.querySelectorAll('input').forEach(el=>el.disabled=pool.hidden);}type.addEventListener('change',toggle);toggle();</script>
+{% endif %}
+{% for summary in summaries %}<h2>Pool {{ summary.position }} — {{ summary.required }} required duties</h2><table><thead><tr><th>Faculty ID</th><th>Category</th><th>Min</th><th>Max</th><th>Initial</th><th>Credits</th><th>After exemption</th><th>Final</th></tr></thead><tbody>{% for id,q in summary.quotas %}<tr><td>{{ id }}</td><td>{{ q.category }}</td><td>{{ q.minimum }}</td><td>{{ q.maximum }}</td><td>{{ q.initial }}</td><td>{{ q.practical_credits }}</td><td>{{ q.after_exemption }}</td><td>{{ q.final_duties }}</td></tr>{% endfor %}</tbody></table>{% endfor %}
+{% endblock %}

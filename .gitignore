@@ -1,0 +1,73 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases and backups
+*.sqlite3
+*.sqlite3-*
+*.db
+*.sql
+*.dump
+*.bak
+*.backup
+
+# Local IDE and assistant settings
+.vscode/
+.claude/
+
+# Generated static files
+staticfiles/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+.DS_Store
+
+# Windows metadata
+*:Zone.Identifier
+static/admin/
+
+# EDM V2 local secrets
+.edm-v2-local-key
+
+# Deployment configuration
+*systemctl cat*
+PATCH_README.txt
+
+# Private faculty data
+*.xlsx
+*.xls
+*.csv
+*.zip
+
+*ystemctl cat*
+
+.edm-v2-local-key
+PATCH_README.txt
+*.xlsx
+*.xls
+*.csv
+*.zip
+
+# Source code backups
+*.before-*
+*.backup-*
+
+staticfiles-local/
+media-local/

@@ -1,0 +1,2900 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Exam Duty Management — Deen Dayal Upadhyaya College, University of Delhi</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Clean Sans-Serif Headings) & Inter (Structured UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Compiled from the same utility classes/theme as the supplied HTML.
+       Served by Django rather than requiring a CDN on the DU network. -->
+  <link rel="stylesheet" href="{% static 'CSS/portal-tailwind.css' %}">
+
+  <style>
+    /* Base Institutional Light-Mode Styling */
+    html,
+    body {
+      background-color: #F1EFEA;
+      color: #18181B;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Tactile Institutional Card Elevation for Warm Off-White Canvas */
+    .card-elevated {
+      background-color: #FFFFFF;
+      border: 1px solid #DFDDD7;
+      box-shadow:
+        0 1px 2px rgba(24, 24, 27, 0.04),
+        0 4px 14px -3px rgba(24, 24, 27, 0.04);
+    }
+
+    /* Hide Scrollbar for Mobile Horizontal Pill Strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Strict Compact Institutional Header Height across Mobile & Desktop */
+    .app-header {
+      height: 56px;
+      min-height: 56px;
+      max-height: 56px;
+    }
+    @media (min-width: 640px) {
+      .app-header {
+        height: 64px;
+        min-height: 64px;
+        max-height: 64px;
+      }
+    }
+
+    ::selection {
+      background-color: #FFF1F2;
+      color: #881337;
+    }
+
+    /* Warm Off-White Directional Scrim over Campus Photography */
+    .hero-editorial-scrim {
+      background: linear-gradient(
+        90deg,
+        rgba(241, 239, 234, 0.91) 0%,
+        rgba(241, 239, 234, 0.86) 58%,
+        rgba(241, 239, 234, 0.66) 100%
+      );
+    }
+
+    @media (min-width: 768px) {
+      .hero-editorial-scrim {
+        background: linear-gradient(
+          90deg,
+          rgba(241, 239, 234, 0.90) 0%,
+          rgba(241, 239, 234, 0.84) 44%,
+          rgba(241, 239, 234, 0.48) 72%,
+          rgba(241, 239, 234, 0.14) 100%
+        );
+      }
+    }
+
+    /* Subtle Modal Entrance */
+    @keyframes modalReveal {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-panel {
+      animation: modalReveal 0.18s ease-out forwards;
+    }
+
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast-item {
+      animation: toastSlideIn 0.2s ease-out forwards;
+    }
+    /* Preserve the prototype's stateful hidden panels with local utility CSS. */
+    #landing-view.hidden,
+    #dashboard-view.hidden,
+    #change-password-view.hidden,
+    #login-modal.hidden,
+    #notif-popover.hidden,
+    #notif-badge.hidden,
+    #split-phase-tabs.hidden,
+    #summary-strip.hidden,
+    #deadline-banner.hidden,
+    #booking-workspace.hidden,
+    #session-completed-section.hidden { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvasWarm text-ink antialiased selection:bg-oxblood-tint selection:text-oxblood">
+
+  <!-- =====================================================================
+       VIEW A: INSTITUTIONAL LANDING PAGE
+       ===================================================================== -->
+  <div id="landing-view" class="min-h-screen flex flex-col">
+
+    <!-- ===================================================================
+         1. STICKY INSTITUTIONAL HEADER (Strict 56px Mobile / 64px Desktop)
+         =================================================================== -->
+    <header class="app-header sticky top-0 z-40 w-full bg-white border-b border-stoneCard shadow-[0_1px_2px_rgba(24,24,27,0.03)]">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-4">
+        
+        <!-- Left: DDUC Official Crest + Institutional Identity -->
+        <a href="#" class="flex items-center gap-2 sm:gap-3 min-w-0 group focus:outline-none">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center shrink-0">
+            <svg class="w-full h-full" viewBox="0 0 200 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deen Dayal Upadhyaya College Crest">
+              <defs>
+                <path id="dduc-top-arc-1" d="M 39,90 A 61,61 0 1,1 161,90" />
+                <path id="dduc-bot-arc-1" d="M 42,122 A 66,66 0 0,0 158,122" />
+                <path id="dduc-rib-arc-1" d="M 22,155 Q 100,204 178,155" />
+              </defs>
+              <!-- Outer & Inner Seal Rings -->
+              <circle cx="100" cy="90" r="74" fill="#FFFFFF" stroke="#18181B" stroke-width="3.5" />
+              <circle cx="100" cy="90" r="53" fill="#FFFFFF" stroke="#18181B" stroke-width="3" />
+              <!-- Curved College Name -->
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.4">
+                <textPath href="#dduc-top-arc-1" startOffset="50%" text-anchor="middle">DEEN DAYAL UPADHYAYA</textPath>
+              </text>
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2">
+                <textPath href="#dduc-bot-arc-1" startOffset="50%" text-anchor="middle">COLLEGE</textPath>
+              </text>
+              <!-- Central Heraldic Shield -->
+              <path d="M 76,54 H 124 V 95 L 100,114 L 76,95 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="76" y="54" width="48" height="8" fill="#18181B" />
+              <rect x="80" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="86.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="93" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="99.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="106" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="112.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="119" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <!-- 16-Point Sunburst Emblem -->
+              <polygon
+                points="117.0,82.0 110.3,84.0 115.7,88.5 108.7,87.8 112.0,94.0 105.8,90.7 106.5,97.7 102.0,92.3 100.0,99.0 98.0,92.3 93.5,97.7 94.2,90.7 88.0,94.0 91.3,87.8 84.3,88.5 89.7,84.0 83.0,82.0 89.7,80.0 84.3,75.5 91.3,76.2 88.0,70.0 94.2,73.3 93.5,66.3 98.0,71.7 100.0,65.0 102.0,71.7 106.5,66.3 105.8,73.3 112.0,70.0 108.7,76.2 115.7,75.5 110.3,80.0"
+                fill="#18181B"
+              />
+              <circle cx="100" cy="82" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+              <!-- Institutional Motto -->
+              <text x="77" y="122" fill="#18181B" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(26 77 122)">सत्यमेव</text>
+              <text x="123" y="122" fill="#18181B" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(-26 123 122)">जयते</text>
+              <!-- University of Delhi Scroll Ribbon -->
+              <path d="M 24,142 L 10,152 Q 4,164 14,168 Q 22,170 22,162" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 176,142 L 190,152 Q 196,164 186,168 Q 178,170 178,162" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 24,142 Q 100,192 176,142 L 184,158 Q 100,208 16,158 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" />
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.4">
+                <textPath href="#dduc-rib-arc-1" startOffset="50%" text-anchor="middle">UNIVERSITY OF DELHI</textPath>
+              </text>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="text-xs sm:text-[15px] font-semibold text-ink tracking-tight leading-tight truncate">
+              Deen Dayal Upadhyaya College
+            </span>
+            <span class="text-[10px] sm:text-xs text-mutedMeta leading-tight truncate">
+              University of Delhi
+            </span>
+          </div>
+        </a>
+
+        <!-- Right: Quiet Section Links & Compact Teacher Login CTA -->
+        <div class="flex items-center gap-3 sm:gap-6 shrink-0">
+          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+            <a
+              href="#capabilities"
+              class="text-sm font-medium text-slateBody hover:text-ink transition-colors"
+            >
+              Capabilities
+            </a>
+            <a
+              href="#guidelines"
+              class="text-sm font-medium text-slateBody hover:text-ink transition-colors"
+            >
+              Guidelines
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            data-open-login
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-md bg-[#18181B] hover:bg-[#27272A] text-white text-xs sm:text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40 focus:ring-offset-2 focus:ring-offset-white"
+          >
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/90 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>Teacher Login</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================================================================
+           2. HERO SECTION WITH CAMPUS PHOTOGRAPHY BACKDROP (Warm Off-White Tone)
+           =================================================================== -->
+      <section class="relative border-b border-stoneCard overflow-hidden bg-canvasWarm">
+        <!-- Campus Background Image Container -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+          <img
+            id="hero-campus-img"
+            src="{% static 'images/dduc-campus.jpg' %}"
+            onerror="this.onerror=null;this.src='https://placehold.co/1920x900/F1EFEA/71717A?text=Deen+Dayal+Upadhyaya+College+Campus';"
+            alt="Deen Dayal Upadhyaya College Campus Architecture"
+            class="w-full h-full object-cover object-center opacity-100"
+          />
+          <!-- Warm Off-White Directional Scrim -->
+          <div class="absolute inset-0 hero-editorial-scrim"></div>
+        </div>
+
+        <!-- Hero Foreground Content -->
+        <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 py-7 sm:py-16 lg:py-24">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-oxblood">
+              <span class="w-3 sm:w-4 h-[1.5px] bg-oxblood" aria-hidden="true"></span>
+              <span>Examination Duty Portal</span>
+            </div>
+
+            <h1 class="mt-2 sm:mt-3.5 font-display font-bold text-2xl sm:text-4xl lg:text-[44px] tracking-tight text-ink leading-[1.15]">
+              Smart Exam Duty Management
+            </h1>
+
+            <p class="mt-2.5 sm:mt-4 text-[13px] sm:text-base text-slateBody leading-relaxed">
+              A structured institutional portal for Deen Dayal Upadhyaya College faculty to book, track, and manage semester examination invigilation slots with complete transparency.
+            </p>
+
+            <!-- Resized Side-by-Side Actions on Mobile & Desktop -->
+            <div class="mt-5 sm:mt-7 flex flex-wrap items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                data-open-login
+                class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md bg-[#18181B] hover:bg-[#27272A] text-white text-xs sm:text-sm font-medium shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40 focus:ring-offset-2 focus:ring-offset-canvasWarm"
+              >
+                <span>Login to Dashboard</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <a
+                href="#guidelines"
+                class="inline-flex items-center justify-center px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md bg-white hover:bg-alabaster border border-stoneCard text-ink text-xs sm:text-sm font-medium shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40"
+              >
+                Guidelines
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. 4-PILLAR INSTITUTIONAL HIGHLIGHTS STRIP (2x2 Grid on Mobile)
+           =================================================================== -->
+      <section aria-label="Key Portal Highlights" class="bg-white border-b border-stoneCard">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-stoneHairline">
+            
+            <!-- Pillar 1 -->
+            <div class="p-3 sm:py-4 sm:px-5 first:sm:pl-0 flex items-center gap-2.5 sm:gap-3">
+              <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] sm:text-xs font-semibold text-ink truncate">Real-time Updates</div>
+                <div class="text-[10px] sm:text-[11px] text-mutedMeta mt-0.5 truncate">Live seat availability</div>
+              </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="p-3 sm:py-4 sm:px-5 flex items-center gap-2.5 sm:gap-3">
+              <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="6" r="2.5" />
+                  <circle cx="18" cy="18" r="2.5" />
+                  <path d="M6 8.5v4a3 3 0 0 0 3 3h6.5" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] sm:text-xs font-semibold text-ink truncate">Auto Assignment</div>
+                <div class="text-[10px] sm:text-[11px] text-mutedMeta mt-0.5 truncate">Post-deadline balance</div>
+              </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="p-3 sm:py-4 sm:px-5 flex items-center gap-2.5 sm:gap-3">
+              <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] sm:text-xs font-semibold text-ink truncate">Notifications</div>
+                <div class="text-[10px] sm:text-[11px] text-mutedMeta mt-0.5 truncate">Booking &amp; roster alerts</div>
+              </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="p-3 sm:py-4 sm:px-5 last:sm:pr-0 flex items-center gap-2.5 sm:gap-3">
+              <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] sm:text-xs font-semibold text-ink truncate">OTP Security</div>
+                <div class="text-[10px] sm:text-[11px] text-mutedMeta mt-0.5 truncate">Verified faculty login</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. CORE PORTAL CAPABILITIES (Elevated Cards on Warm Off-White Canvas)
+           =================================================================== -->
+      <section id="capabilities" class="py-9 sm:py-16 border-b border-stoneCard bg-canvasWarm">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+          <div class="max-w-2xl">
+            <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-oxblood">
+              System Architecture
+            </div>
+            <h2 class="mt-1.5 sm:mt-2 font-display font-bold text-lg sm:text-3xl tracking-tight text-ink">
+              Designed for Clarity &amp; Academic Fairness
+            </h2>
+            <p class="mt-1.5 sm:mt-2.5 text-xs sm:text-base text-slateBody leading-relaxed">
+              Every module is built to eliminate scheduling ambiguity for permanent and guest faculty across semester examination cycles.
+            </p>
+          </div>
+
+          <div class="mt-5 sm:mt-8 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
+            
+            <!-- Card 1: Easy Slot Booking -->
+            <div class="card-elevated rounded-lg p-3.5 sm:p-6">
+              <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3 class="mt-2.5 sm:mt-4 font-display text-xs sm:text-base font-semibold text-ink leading-snug">Easy Slot Booking</h3>
+              <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                Browse morning and evening shifts and reserve your duty with one click and live seat visibility.
+              </p>
+            </div>
+
+            <!-- Card 2: Auto Assignment -->
+            <div class="card-elevated rounded-lg p-3.5 sm:p-6">
+              <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="6" r="2.5" />
+                  <circle cx="18" cy="18" r="2.5" />
+                  <path d="M6 8.5v4a3 3 0 0 0 3 3h6.5" />
+                </svg>
+              </div>
+              <h3 class="mt-2.5 sm:mt-4 font-display text-xs sm:text-base font-semibold text-ink leading-snug">Auto Assignment</h3>
+              <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                Unbooked duties are automatically balanced after the deadline closes, guaranteeing full room coverage.
+              </p>
+            </div>
+
+            <!-- Card 3: Fair Distribution -->
+            <div class="card-elevated rounded-lg p-3.5 sm:p-6">
+              <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="3" x2="12" y2="21" />
+                  <path d="M5 7h14" />
+                  <path d="M5 7l-2 5h4l-2-5z" />
+                  <path d="M19 7l-2 5h4l-2-5z" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                </svg>
+              </div>
+              <h3 class="mt-2.5 sm:mt-4 font-display text-xs sm:text-base font-semibold text-ink leading-snug">Fair Distribution</h3>
+              <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                Duties are allocated equitably across departments with relaxation and split-session phase tracking.
+              </p>
+            </div>
+
+            <!-- Card 4: Live Notifications -->
+            <div class="card-elevated rounded-lg p-3.5 sm:p-6">
+              <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </div>
+              <h3 class="mt-2.5 sm:mt-4 font-display text-xs sm:text-base font-semibold text-ink leading-snug">Live Notifications</h3>
+              <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                Receive instant confirmation notices when slots are booked, cancelled, or finalized by the committee.
+              </p>
+            </div>
+
+            <!-- Card 5: Deadline Tracking -->
+            <div class="card-elevated rounded-lg p-3.5 sm:p-6">
+              <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 14" />
+                </svg>
+              </div>
+              <h3 class="mt-2.5 sm:mt-4 font-display text-xs sm:text-base font-semibold text-ink leading-snug">Deadline Tracking</h3>
+              <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                A live countdown keeps faculty informed of remaining selection windows before roster locking.
+              </p>
+            </div>
+
+            <!-- Card 6: Secure Access -->
+            <div class="card-elevated rounded-lg p-3.5 sm:p-6">
+              <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-md bg-canvasWarm border border-stoneCard flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3 class="mt-2.5 sm:mt-4 font-display text-xs sm:text-base font-semibold text-ink leading-snug">Secure Access</h3>
+              <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                Protected faculty sign-in with institutional credentials and 6-digit email OTP password recovery.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. HOW SLOT ALLOCATION WORKS (Warm Off-White Step Cards on White)
+           =================================================================== -->
+      <section id="guidelines" class="py-9 sm:py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-oxblood">
+                Faculty Workflow
+              </div>
+              <h2 class="mt-1 sm:mt-2 font-display font-bold text-lg sm:text-3xl tracking-tight text-ink">
+                How Slot Allocation Works
+              </h2>
+            </div>
+            <button
+              type="button"
+              data-open-login
+              class="text-xs sm:text-sm font-medium text-oxblood hover:text-oxblood-hover transition-colors"
+            >
+              Teacher Login →
+            </button>
+          </div>
+
+          <div class="mt-5 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-5">
+            
+            <!-- Step 01 -->
+            <div class="p-3.5 sm:p-6 rounded-lg bg-canvasWarm border border-stoneCard flex items-start gap-3 sm:block">
+              <div class="text-[11px] sm:text-xs font-mono font-semibold text-oxblood shrink-0 mt-0.5 sm:mt-0">01</div>
+              <div>
+                <h3 class="sm:mt-2 font-display text-xs sm:text-base font-semibold text-ink">Access Your Duty Dashboard</h3>
+                <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                  Log in with your assigned faculty credentials to view your duty allocation, available examination slots, and booking deadlines.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="p-3.5 sm:p-6 rounded-lg bg-canvasWarm border border-stoneCard flex items-start gap-3 sm:block">
+              <div class="text-[11px] sm:text-xs font-mono font-semibold text-oxblood shrink-0 mt-0.5 sm:mt-0">02</div>
+              <div>
+                <h3 class="sm:mt-2 font-display text-xs sm:text-base font-semibold text-ink">Book Your Preferred Slots</h3>
+                <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                  Choose available morning or evening shifts within your duty quota before the booking deadline. Split sessions separate duties into two independently configured pools.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="p-3.5 sm:p-6 rounded-lg bg-canvasWarm border border-stoneCard flex items-start gap-3 sm:block">
+              <div class="text-[11px] sm:text-xs font-mono font-semibold text-oxblood shrink-0 mt-0.5 sm:mt-0">03</div>
+              <div>
+                <h3 class="sm:mt-2 font-display text-xs sm:text-base font-semibold text-ink">View Your Final Duty Allocation</h3>
+                <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slateBody leading-normal sm:leading-relaxed">
+                  After booking closes, remaining duties are automatically assigned under the allocation rules. Once the session is finalized, view your invigilation record and download your duty report.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6. DEVELOPERS & FACULTY MENTORSHIP SECTION
+           =================================================================== -->
+      <section id="developers" aria-labelledby="developers-heading" class="py-9 sm:py-14 bg-canvasWarm border-t border-stoneCard">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-oxblood">
+              <span class="w-3 sm:w-4 h-[1.5px] bg-oxblood" aria-hidden="true"></span>
+              <span>Project &amp; Development</span>
+            </div>
+            <h2 id="developers-heading" class="mt-1.5 sm:mt-2 font-display font-bold text-lg sm:text-3xl tracking-tight text-ink">
+              Portal Development &amp; Academic Guidance
+            </h2>
+            <p class="mt-1.5 sm:mt-2.5 text-xs sm:text-base text-slateBody leading-relaxed">
+              This portal was conceptualized, designed, and developed by <strong class="font-semibold text-ink">Nakul</strong> and <strong class="font-semibold text-ink">Divyam Singh</strong> under the guidance of <strong class="font-semibold text-ink">Prof. Arpita Sharma</strong> for Deen Dayal Upadhyaya College, University of Delhi.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         7. INSTITUTIONAL FOOTER
+         ===================================================================== -->
+    <footer class="bg-white border-t border-stoneCard py-5 sm:py-7">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-3 text-center sm:text-left text-[11px] sm:text-xs">
+        <div class="font-medium text-ink">
+          Deen Dayal Upadhyaya College, University of Delhi
+        </div>
+        <div class="text-mutedMeta">
+          Smart Exam Duty Management • Examination Branch
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       VIEW B: TEACHER EXAM DUTY DASHBOARD
+       ===================================================================== -->
+  <div id="dashboard-view" class="hidden min-h-screen flex flex-col bg-canvasWarm">
+
+    <!-- Unified Institutional Dashboard Header (Strict 56px Mobile / 64px Desktop) -->
+    <header class="app-header sticky top-0 z-40 w-full bg-white border-b border-stoneCard shadow-[0_1px_2px_rgba(24,24,27,0.03)]">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-3">
+        
+        <!-- Left: DDUC Official Crest + College Identity -->
+        <button
+          type="button"
+          id="dash-brand-btn"
+          class="flex items-center gap-2 sm:gap-3 min-w-0 text-left focus:outline-none group"
+        >
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center shrink-0">
+            <svg class="w-full h-full" viewBox="0 0 200 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deen Dayal Upadhyaya College Crest">
+              <defs>
+                <path id="dduc-top-arc-2" d="M 39,90 A 61,61 0 1,1 161,90" />
+                <path id="dduc-bot-arc-2" d="M 42,122 A 66,66 0 0,0 158,122" />
+                <path id="dduc-rib-arc-2" d="M 22,155 Q 100,204 178,155" />
+              </defs>
+              <circle cx="100" cy="90" r="74" fill="#FFFFFF" stroke="#18181B" stroke-width="3.5" />
+              <circle cx="100" cy="90" r="53" fill="#FFFFFF" stroke="#18181B" stroke-width="3" />
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.4">
+                <textPath href="#dduc-top-arc-2" startOffset="50%" text-anchor="middle">DEEN DAYAL UPADHYAYA</textPath>
+              </text>
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2">
+                <textPath href="#dduc-bot-arc-2" startOffset="50%" text-anchor="middle">COLLEGE</textPath>
+              </text>
+              <path d="M 76,54 H 124 V 95 L 100,114 L 76,95 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="76" y="54" width="48" height="8" fill="#18181B" />
+              <rect x="80" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="86.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="93" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="99.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="106" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="112.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="119" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <polygon
+                points="117.0,82.0 110.3,84.0 115.7,88.5 108.7,87.8 112.0,94.0 105.8,90.7 106.5,97.7 102.0,92.3 100.0,99.0 98.0,92.3 93.5,97.7 94.2,90.7 88.0,94.0 91.3,87.8 84.3,88.5 89.7,84.0 83.0,82.0 89.7,80.0 84.3,75.5 91.3,76.2 88.0,70.0 94.2,73.3 93.5,66.3 98.0,71.7 100.0,65.0 102.0,71.7 106.5,66.3 105.8,73.3 112.0,70.0 108.7,76.2 115.7,75.5 110.3,80.0"
+                fill="#18181B"
+              />
+              <circle cx="100" cy="82" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+              <text x="77" y="122" fill="#18181B" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(26 77 122)">सत्यमेव</text>
+              <text x="123" y="122" fill="#18181B" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(-26 123 122)">जयते</text>
+              <path d="M 24,142 L 10,152 Q 4,164 14,168 Q 22,170 22,162" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 176,142 L 190,152 Q 196,164 186,168 Q 178,170 178,162" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 24,142 Q 100,192 176,142 L 184,158 Q 100,208 16,158 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" />
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.4">
+                <textPath href="#dduc-rib-arc-2" startOffset="50%" text-anchor="middle">UNIVERSITY OF DELHI</textPath>
+              </text>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="text-xs sm:text-[15px] font-semibold text-ink tracking-tight leading-tight truncate">
+              Deen Dayal Upadhyaya College
+            </span>
+            <span class="text-[10px] sm:text-xs text-mutedMeta leading-tight truncate">
+              University of Delhi
+            </span>
+          </div>
+        </button>
+
+        <!-- Right: Notification Bell Popover, Change Password & Logout -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          
+          <!-- Notification Bell Wrapper -->
+          <div class="relative" id="notif-wrapper">
+            <button
+              type="button"
+              id="notif-bell-btn"
+              aria-label="Open notifications"
+              aria-expanded="false"
+              class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-md border border-stoneCard bg-white hover:bg-alabaster flex items-center justify-center text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40"
+            >
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span
+                id="notif-badge"
+                class="absolute -top-1.5 -right-1.5 min-w-[16px] h-[16px] sm:min-w-[18px] sm:h-[18px] px-1 rounded-full bg-oxblood text-white text-[9px] sm:text-[10px] font-semibold tabular-nums flex items-center justify-center leading-none"
+              >
+                4
+              </span>
+            </button>
+
+            <!-- Notifications Popover Panel -->
+            <div
+              id="notif-popover"
+              class="hidden fixed inset-x-3 top-[62px] sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-white border border-stoneCard rounded-lg shadow-xl z-50 overflow-hidden"
+              role="region"
+              aria-label="Faculty Notifications"
+            >
+              <div class="px-3.5 py-2.5 bg-alabaster border-b border-stoneHairline flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                  <span class="text-xs sm:text-sm font-semibold text-ink">Notifications</span>
+                </div>
+                <button
+                  type="button"
+                  id="mark-all-read-btn"
+                  class="text-xs font-medium text-oxblood hover:text-oxblood-hover transition-colors focus:outline-none focus:underline"
+                >
+                  Mark all read
+                </button>
+              </div>
+
+              <div id="notif-list" class="max-h-[60vh] sm:max-h-80 overflow-y-auto divide-y divide-stoneHairline">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Change Password Button -->
+          <button
+            type="button"
+            id="open-change-password-btn"
+            aria-label="Change Password"
+            title="Change Password"
+            class="inline-flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:h-9 sm:px-3 rounded-md border border-stoneCard bg-white hover:bg-alabaster text-xs sm:text-sm font-medium text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40"
+          >
+            <svg class="w-3.5 h-3.5 text-slateBody shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="11" height="9" rx="2" />
+              <path d="M6 11V7a2.5 2.5 0 0 1 5 0v4" />
+              <circle cx="18.5" cy="9.5" r="2.5" />
+              <path d="M18.5 12v7" />
+              <path d="M18.5 16H21" />
+            </svg>
+            <span class="hidden sm:inline">Change Password</span>
+          </button>
+
+          <!-- Django LogoutView requires POST. A native form provides CSRF
+               protection and navigates away from the authenticated page. -->
+          <form method="post" action="{% url 'logout' %}" class="m-0">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'home' %}?logged_out=1" />
+            <button
+              type="submit"
+              id="logout-btn"
+              class="inline-flex items-center gap-1.5 h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-md bg-[#18181B] hover:bg-[#27272A] text-white text-xs sm:text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40"
+            >
+            <svg class="w-3.5 h-3.5 text-white/90 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Logout</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard layout is determined by the current exam session, not preview controls. -->
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-9 space-y-4 sm:space-y-6">
+      
+      <!-- Teacher Welcome Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-display font-bold text-xl sm:text-3xl tracking-tight text-ink">
+              Welcome, <span id="dash-teacher-name">SUJATA KHATRI</span>
+            </h1>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] sm:text-xs font-medium">
+              <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span id="dash-teacher-role">Permanent</span>
+            </span>
+          </div>
+          <p class="mt-1 text-xs sm:text-sm text-slateBody">
+            Here's your exam duty overview for the current session.
+          </p>
+        </div>
+
+        <div class="text-[11px] sm:text-xs text-mutedMeta tabular-nums">
+          Academic Term: <span id="dash-academic-term" class="font-medium text-ink">2026 Semester Examinations</span>
+        </div>
+      </div>
+
+      <!-- Compact, High-Readability Allocated Duties Summary Strip (Elevated White Card on Warm Off-White Canvas) -->
+      <section id="summary-strip" aria-label="Allocated Duties Summary" class="card-elevated rounded-lg overflow-hidden">
+        <div id="summary-strip-grid" class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-stoneHairline">
+          <!-- Rendered dynamically for 1-Month vs. 2-Month Split Session -->
+        </div>
+      </section>
+
+      <!-- Booking Deadline Strip (Elevated White Card) -->
+      <div
+        id="deadline-banner"
+        class="card-elevated rounded-lg px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <svg class="w-4 h-4 text-oxblood shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15 14" />
+          </svg>
+          <span class="font-semibold text-ink">Deadline:</span>
+          <span id="deadline-date-text" class="text-slateBody tabular-nums">Nov. 19, 2026, 11:59 p.m.</span>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="text-mutedMeta">Closes in:</span>
+            <span
+              id="deadline-countdown-badge"
+              class="inline-flex items-center px-2.5 py-0.5 rounded bg-oxblood-tint border border-oxblood/20 text-oxblood font-mono font-semibold text-xs tabular-nums"
+            >
+              0d 0h 5m 44s
+            </span>
+          </div>
+
+          <!-- Quick Mobile Jump Link to My Bookings -->
+          <a
+            href="#my-bookings-panel"
+            class="lg:hidden text-xs font-semibold text-oxblood hover:text-oxblood-hover underline underline-offset-2"
+          >
+            My Bookings ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Two-Column Booking Workspace (Active, Split, and Closed Modes) -->
+      <div id="booking-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+        
+        <!-- Left Column (8 Cols): Available Slots -->
+        <section aria-labelledby="slots-heading" class="lg:col-span-8 card-elevated rounded-lg overflow-hidden">
+          
+          <!-- Slots Panel Header & Filter Controls -->
+          <div class="p-3.5 sm:p-5 border-b border-stoneHairline bg-alabaster/80 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center justify-between sm:justify-start gap-2.5">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-oxblood shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  <h2 id="slots-heading" class="text-sm sm:text-base font-semibold text-ink tracking-tight">
+                    Available Slots
+                  </h2>
+                </div>
+                <span
+                  id="visible-slots-count"
+                  class="px-2 py-0.5 rounded-full bg-white border border-stoneHairline text-[11px] font-medium text-mutedMeta tabular-nums"
+                >
+                  6 slots
+                </span>
+              </div>
+
+              <!-- Shift Filter Pills (3-column full-width bar on mobile, compact pills on sm+) -->
+              <div class="grid grid-cols-3 sm:flex items-center gap-1.5 w-full sm:w-auto" role="group" aria-label="Filter slots by shift">
+                <button
+                  type="button"
+                  data-shift-filter="ALL"
+                  class="shift-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-center transition-colors"
+                >
+                  All Shifts
+                </button>
+                <button
+                  type="button"
+                  data-shift-filter="Morning"
+                  class="shift-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-center transition-colors"
+                >
+                  Morning
+                </button>
+                <button
+                  type="button"
+                  data-shift-filter="Evening"
+                  class="shift-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-center transition-colors"
+                >
+                  Evening
+                </button>
+              </div>
+            </div>
+
+            <!-- Split Session Phase Tabs (Shown only in 2-Month Split Session mode) -->
+            <div id="split-phase-tabs" class="hidden pt-2.5 border-t border-stoneHairline grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-phase-tab="before"
+                class="phase-tab-btn px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center justify-center sm:justify-start gap-1.5"
+              >
+                <span class="truncate">Pool 1</span>
+                <span id="tab-before-badge" class="px-1.5 py-0.5 rounded text-[11px] tabular-nums shrink-0">0/5</span>
+              </button>
+              <button
+                type="button"
+                data-phase-tab="after"
+                class="phase-tab-btn px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center justify-center sm:justify-start gap-1.5"
+              >
+                <span class="truncate">Pool 2</span>
+                <span id="tab-after-badge" class="px-1.5 py-0.5 rounded text-[11px] tabular-nums shrink-0">0/4</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- High-Readability Slot Rows Container -->
+          <div id="available-slots-list" class="divide-y divide-stoneHairline">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </section>
+
+        <!-- Right Column (4 Cols): Sticky My Bookings Panel -->
+        <aside id="my-bookings-panel" aria-labelledby="bookings-heading" class="lg:col-span-4 lg:sticky lg:top-[84px] card-elevated rounded-lg overflow-hidden scroll-mt-20">
+          <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-stoneHairline bg-alabaster/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-oxblood shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+              <h2 id="bookings-heading" class="text-sm sm:text-base font-semibold text-ink tracking-tight">
+                My Bookings
+              </h2>
+            </div>
+
+            <span
+              id="my-bookings-badge"
+              class="px-2.5 py-0.5 rounded-full bg-oxblood-tint border border-oxblood/20 text-oxblood text-xs font-semibold tabular-nums"
+            >
+              3 / 9
+            </span>
+          </div>
+
+          <div id="my-bookings-container">
+            <!-- Rendered dynamically via JS (Empty state or booked slot items) -->
+          </div>
+        </aside>
+      </div>
+
+      <!-- Session Completed — Personal Duty Report View (Mode 4) -->
+      <section
+        id="session-completed-section"
+        aria-labelledby="session-completed-heading"
+        class="hidden max-w-3xl mx-auto card-elevated rounded-lg p-5 sm:p-10"
+      >
+        <div class="text-center max-w-lg mx-auto">
+          <div class="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          </div>
+
+          <h2 id="session-completed-heading" class="mt-4 font-display font-bold text-xl sm:text-3xl tracking-tight text-ink">
+            Session Completed
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slateBody leading-relaxed">
+            The exam session has ended. You can download your personal duty report.
+          </p>
+
+          <div class="mt-6">
+            <button
+              type="button"
+              id="download-report-btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40 focus:ring-offset-2 focus:ring-offset-white"
+            >
+              <svg class="w-4 h-4 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download My Duty Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Finalized Personal Duty Schedule Summary Table -->
+        <div class="mt-8 pt-6 border-t border-stoneHairline">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-mutedMeta">
+              Finalized Invigilation Record • <span id="completed-session-name">May–June 2026</span>
+            </h3>
+            <span id="completed-duty-count" class="text-xs font-medium text-ink tabular-nums">9 Duties Completed</span>
+          </div>
+
+          <div class="border border-stoneHairline rounded-md overflow-x-auto">
+            <table class="w-full min-w-[480px] text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-alabaster border-b border-stoneHairline text-mutedMeta text-xs">
+                  <th class="py-2.5 px-3.5 font-medium">Date</th>
+                  <th class="py-2.5 px-3.5 font-medium">Shift &amp; Timing</th>
+                  <th class="py-2.5 px-3.5 font-medium">Allocation Mode</th>
+                  <th class="py-2.5 px-3.5 font-medium text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="completed-report-tbody" class="divide-y divide-stoneHairline tabular-nums">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Dashboard Footer -->
+    <footer class="bg-white border-t border-stoneCard py-5 sm:py-6 mt-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2 text-center sm:text-left text-xs">
+        <div class="font-medium text-ink">
+          Deen Dayal Upadhyaya College, University of Delhi
+        </div>
+        <div class="text-mutedMeta">
+          Smart Exam Duty Management • Authenticated Faculty Session
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       VIEW C: CHANGE PASSWORD SCREEN
+       ===================================================================== -->
+  <div id="change-password-view" class="hidden min-h-screen flex flex-col bg-canvasWarm">
+    
+    <!-- Top Institutional Header (Strict 56px Mobile / 64px Desktop) -->
+    <header class="app-header sticky top-0 z-40 w-full bg-white border-b border-stoneCard shadow-[0_1px_2px_rgba(24,24,27,0.03)]">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center shrink-0">
+            <svg class="w-full h-full" viewBox="0 0 200 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deen Dayal Upadhyaya College Crest">
+              <defs>
+                <path id="dduc-top-arc-3" d="M 39,90 A 61,61 0 1,1 161,90" />
+                <path id="dduc-bot-arc-3" d="M 42,122 A 66,66 0 0,0 158,122" />
+                <path id="dduc-rib-arc-3" d="M 22,155 Q 100,204 178,155" />
+              </defs>
+              <circle cx="100" cy="90" r="74" fill="#FFFFFF" stroke="#18181B" stroke-width="3.5" />
+              <circle cx="100" cy="90" r="53" fill="#FFFFFF" stroke="#18181B" stroke-width="3" />
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.4">
+                <textPath href="#dduc-top-arc-3" startOffset="50%" text-anchor="middle">DEEN DAYAL UPADHYAYA</textPath>
+              </text>
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2">
+                <textPath href="#dduc-bot-arc-3" startOffset="50%" text-anchor="middle">COLLEGE</textPath>
+              </text>
+              <path d="M 76,54 H 124 V 95 L 100,114 L 76,95 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="76" y="54" width="48" height="8" fill="#18181B" />
+              <rect x="80" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="86.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="93" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="99.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="106" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="112.5" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <rect x="119" y="56.5" width="2.5" height="3" fill="#FFFFFF" />
+              <polygon
+                points="117.0,82.0 110.3,84.0 115.7,88.5 108.7,87.8 112.0,94.0 105.8,90.7 106.5,97.7 102.0,92.3 100.0,99.0 98.0,92.3 93.5,97.7 94.2,90.7 88.0,94.0 91.3,87.8 84.3,88.5 89.7,84.0 83.0,82.0 89.7,80.0 84.3,75.5 91.3,76.2 88.0,70.0 94.2,73.3 93.5,66.3 98.0,71.7 100.0,65.0 102.0,71.7 106.5,66.3 105.8,73.3 112.0,70.0 108.7,76.2 115.7,75.5 110.3,80.0"
+                fill="#18181B"
+              />
+              <circle cx="100" cy="82" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+              <text x="77" y="122" fill="#18181B" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(26 77 122)">सत्यमेव</text>
+              <text x="123" y="122" fill="#18181B" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(-26 123 122)">जयते</text>
+              <path d="M 24,142 L 10,152 Q 4,164 14,168 Q 22,170 22,162" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 176,142 L 190,152 Q 196,164 186,168 Q 178,170 178,162" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 24,142 Q 100,192 176,142 L 184,158 Q 100,208 16,158 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" />
+              <text fill="#18181B" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.4">
+                <textPath href="#dduc-rib-arc-3" startOffset="50%" text-anchor="middle">UNIVERSITY OF DELHI</textPath>
+              </text>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="text-xs sm:text-[15px] font-semibold text-ink tracking-tight leading-tight truncate">
+              Deen Dayal Upadhyaya College
+            </span>
+            <span class="text-[10px] sm:text-xs text-mutedMeta leading-tight truncate">
+              University of Delhi
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="cp-header-back-btn"
+          class="shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-md border border-stoneCard bg-white hover:bg-alabaster text-xs sm:text-sm font-medium text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40"
+        >
+          <span>← Dashboard</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Change Password Card -->
+    <main class="flex-1 flex items-center justify-center px-3.5 sm:px-4 py-8 sm:py-12">
+      <div class="w-full max-w-md card-elevated rounded-lg p-5 sm:p-8">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-md bg-alabaster border border-stoneHairline flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-oxblood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="11" height="9" rx="2" />
+              <path d="M6 11V7a2.5 2.5 0 0 1 5 0v4" />
+              <circle cx="18.5" cy="9.5" r="2.5" />
+              <path d="M18.5 12v7" />
+              <path d="M18.5 16H21" />
+              <path d="M18.5 18.5H20.5" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-xl sm:text-2xl tracking-tight text-ink">
+              Change Password
+            </h1>
+            <p class="text-xs text-slateBody mt-0.5">
+              Enter your current password to set a new one.
+            </p>
+          </div>
+        </div>
+
+        <form id="change-password-form" class="mt-6 space-y-4" novalidate>
+          <!-- Current Password -->
+          <div>
+            <label for="cp-current-password" class="block text-xs font-medium text-ink mb-1.5">
+              Current Password
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="cp-current-password"
+                name="current_password"
+                placeholder="Enter current password"
+                autocomplete="current-password"
+                required
+                class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-base sm:text-sm text-ink placeholder-mutedMeta focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+              />
+              <button
+                type="button"
+                data-toggle-password="cp-current-password"
+                aria-label="Show current password"
+                class="absolute inset-y-0 right-0 px-3 flex items-center text-mutedMeta hover:text-ink transition-colors focus:outline-none"
+              >
+                <svg class="icon-eye-open w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-closed hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                  <path d="m2 2 20 20" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- New Password -->
+          <div>
+            <label for="cp-new-password" class="block text-xs font-medium text-ink mb-1.5">
+              New Password
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="cp-new-password"
+                name="new_password"
+                placeholder="Enter new password"
+                autocomplete="new-password"
+                required
+                class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-base sm:text-sm text-ink placeholder-mutedMeta focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+              />
+              <button
+                type="button"
+                data-toggle-password="cp-new-password"
+                aria-label="Show new password"
+                class="absolute inset-y-0 right-0 px-3 flex items-center text-mutedMeta hover:text-ink transition-colors focus:outline-none"
+              >
+                <svg class="icon-eye-open w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-closed hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                  <path d="m2 2 20 20" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm New Password -->
+          <div>
+            <label for="cp-confirm-password" class="block text-xs font-medium text-ink mb-1.5">
+              Confirm New Password
+            </label>
+            <input
+              type="password"
+              id="cp-confirm-password"
+              name="confirm_new_password"
+              placeholder="Confirm new password"
+              autocomplete="new-password"
+              required
+              class="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-base sm:text-sm text-ink placeholder-mutedMeta focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+            />
+          </div>
+
+          <!-- Inline Validation Error -->
+          <p id="cp-error" class="hidden text-xs text-oxblood font-medium"></p>
+
+          <!-- Inline Success Banner -->
+          <div id="cp-success" class="hidden p-3 rounded-md bg-oxblood-tint border border-oxblood/20 text-xs text-oxblood font-medium">
+            Password updated successfully. Returning to dashboard...
+          </div>
+
+          <!-- Primary Submit Button -->
+          <div class="pt-1">
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40 focus:ring-offset-2 focus:ring-offset-white"
+            >
+              <span>Update Password</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Back to Dashboard Link -->
+        <div class="mt-5 text-center">
+          <button
+            type="button"
+            id="cp-footer-back-btn"
+            class="text-sm font-medium text-slateBody hover:text-ink transition-colors focus:outline-none focus:underline"
+          >
+            ← Back to Dashboard
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Change Password Footer -->
+    <footer class="bg-white border-t border-stoneCard py-5 sm:py-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2 text-center sm:text-left text-xs">
+        <div class="font-medium text-ink">
+          Deen Dayal Upadhyaya College, University of Delhi
+        </div>
+        <div class="text-mutedMeta">
+          Smart Exam Duty Management • Faculty Credential Security
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING TOAST NOTIFICATION CONTAINER (Responsive Top-Center Mobile / Top-Right Desktop)
+       ===================================================================== -->
+  <div
+    id="toast-container"
+    aria-live="polite"
+    aria-atomic="true"
+    class="fixed inset-x-3 top-[72px] sm:inset-x-auto sm:top-[80px] sm:right-6 z-50 flex flex-col gap-2.5 sm:max-w-sm sm:w-full pointer-events-none"
+  ></div>
+
+  <!-- =====================================================================
+       7. TEACHER AUTHENTICATION MODAL (3-Step Sign In, Forgot Password & OTP Reset)
+       ===================================================================== -->
+  <div
+    id="login-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-ink/45 backdrop-blur-[2px] overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-heading"
+  >
+    <!-- Backdrop Overlay -->
+    <div id="modal-backdrop" class="fixed inset-0"></div>
+
+    <!-- Modal Card -->
+    <div class="relative z-10 bg-white border border-stoneCard rounded-lg max-w-md w-full p-5 sm:p-8 modal-panel shadow-lg my-auto">
+      
+      <!-- Top Institutional Modal Bar -->
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-stoneHairline">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-[1.5px] bg-oxblood" aria-hidden="true"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-mutedMeta">
+            FACULTY PORTAL • DDUC
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="close-modal-btn"
+          aria-label="Close authentication modal"
+          class="w-8 h-8 rounded-md border border-stoneHairline hover:bg-alabaster flex items-center justify-center text-mutedMeta hover:text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- ===================================================================
+           STEP 1: TEACHER SIGN IN VIEW (Default)
+           =================================================================== -->
+      <div id="view-signin" class="pt-6">
+        <div>
+          <h3 id="auth-modal-heading" class="font-display font-bold text-2xl tracking-tight text-ink">
+            Teacher Sign In
+          </h3>
+          <p class="mt-1.5 text-sm text-slateBody leading-relaxed">
+            Sign in with your college credentials to access your duty dashboard.
+          </p>
+        </div>
+
+        <form id="signin-form" class="mt-6 space-y-4" novalidate>
+          <!-- Username Field -->
+          <div>
+            <label for="login-username" class="block text-xs font-medium text-ink mb-1.5">
+              Username
+            </label>
+            <input
+              type="text"
+              id="login-username"
+              name="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+              required
+              class="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-base sm:text-sm text-ink placeholder-mutedMeta focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+            />
+          </div>
+
+          <!-- Password Field with Show/Hide Toggle -->
+          <div>
+            <label for="login-password" class="block text-xs font-medium text-ink mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+                class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-base sm:text-sm text-ink placeholder-mutedMeta focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+              />
+              <button
+                type="button"
+                data-toggle-password="login-password"
+                aria-label="Show password"
+                class="absolute inset-y-0 right-0 px-3 flex items-center text-mutedMeta hover:text-ink transition-colors focus:outline-none"
+              >
+                <!-- Eye Open Icon -->
+                <svg class="icon-eye-open w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <!-- Eye Closed Icon -->
+                <svg class="icon-eye-closed hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                  <path d="m2 2 20 20" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Validation Error -->
+          <p id="signin-error" class="hidden text-xs text-oxblood font-medium">
+            Please enter both your username and password.
+          </p>
+
+          <!-- Inline Authentication Status Notice -->
+          <div id="signin-feedback" class="hidden p-3 rounded-md bg-oxblood-tint border border-oxblood/20 text-xs text-oxblood font-medium">
+            Credentials verified. Redirecting to your Faculty Duty Dashboard...
+          </div>
+
+          <!-- Primary Sign In Button -->
+          <div class="pt-1">
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40 focus:ring-offset-2 focus:ring-offset-white"
+            >
+              <!-- Monochrome Lock-Key SVG Icon -->
+              <svg class="w-4 h-4 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="11" height="9" rx="2" />
+                <path d="M6 11V7a2.5 2.5 0 0 1 5 0v4" />
+                <circle cx="18.5" cy="9.5" r="2.5" />
+                <path d="M18.5 12v7" />
+                <path d="M18.5 16H21" />
+                <path d="M18.5 18.5H20.5" />
+              </svg>
+              <span>Sign In</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Centered Forgot Password Link -->
+        <div class="mt-5 text-center">
+          <button
+            type="button"
+            id="go-forgot-btn"
+            class="text-sm font-medium text-oxblood hover:text-oxblood-hover transition-colors focus:outline-none focus:underline"
+          >
+            Forgot Password?
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           STEP 2: FORGOT PASSWORD VIEW
+           =================================================================== -->
+      <div id="view-forgot" class="hidden pt-6">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <!-- Monochrome Key SVG Icon -->
+            <svg class="w-5 h-5 text-oxblood shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7.5" cy="15.5" r="4.5" />
+              <path d="m10.85 12.15 8.65-8.65" />
+              <path d="m16.5 6.5 3 3" />
+              <path d="m19 4 2.5 2.5" />
+            </svg>
+            <h3 class="font-display font-bold text-2xl tracking-tight text-ink">
+              Forgot Password
+            </h3>
+          </div>
+          <p class="mt-1.5 text-sm text-slateBody leading-relaxed">
+            Enter your username and we'll send an OTP to your registered email.
+          </p>
+        </div>
+
+        <form id="forgot-form" class="mt-6 space-y-4" novalidate>
+          <!-- Username Field -->
+          <div>
+            <label for="forgot-username" class="block text-xs font-medium text-ink mb-1.5">
+              Username
+            </label>
+            <input
+              type="text"
+              id="forgot-username"
+              name="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+              required
+              class="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-base sm:text-sm text-ink placeholder-mutedMeta focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+            />
+          </div>
+
+          <!-- Inline Validation Error -->
+          <p id="forgot-error" class="hidden text-xs text-oxblood font-medium">
+            Please enter your college username to receive an OTP.
+          </p>
+
+          <!-- Primary Send OTP Button -->
+          <div class="pt-1">
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40 focus:ring-offset-2 focus:ring-offset-white"
+            >
+              <!-- Monochrome Mail SVG Icon -->
+              <svg class="w-4 h-4 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Send OTP</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Centered Back to Login Link -->
+        <div class="mt-5 text-center">
+          <button
+            type="button"
+            id="back-to-login-btn"
+            class="text-sm font-medium text-slateBody hover:text-ink transition-colors focus:outline-none focus:underline"
+          >
+            ← Back to Login
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           STEP 3: ENTER OTP & RESET PASSWORD VIEW
+           =================================================================== -->
+      <div id="view-reset" class="hidden pt-6">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <!-- Monochrome Check-Circle SVG Icon -->
+            <svg class="w-5 h-5 text-oxblood shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <h3 class="font-display font-bold text-2xl tracking-tight text-ink">
+              Enter OTP
+            </h3>
+          </div>
+          <p class="mt-1.5 text-sm text-slateBody leading-relaxed">
+            Enter the 6-digit OTP sent to your registered email and set your new password.
+          </p>
+        </div>
+
+        <!-- Live Countdown Timer Centered Above Inputs -->
+        <div class="mt-4 py-2 px-3 rounded-md bg-alabaster border border-stoneHairline text-center text-xs text-slateBody">
+          OTP expires in:
+          <span id="otp-countdown" class="font-mono tabular-nums font-semibold text-oxblood ml-1">05:00</span>
+        </div>
+
+        <!-- Subtle Inline Resend Confirmation Notice -->
+        <div id="resend-notice" class="hidden mt-3 py-2 px-3 rounded-md bg-oxblood-tint border border-oxblood/20 text-center text-xs text-oxblood font-medium">
+          A new 6-digit OTP has been sent to your registered email.
+        </div>
+
+        <form id="reset-form" class="mt-4 space-y-4" novalidate>
+          <!-- Field 1: 6-Digit Centered OTP Input -->
+          <div>
+            <label for="reset-otp" class="block text-xs font-medium text-ink mb-1.5">
+              OTP
+            </label>
+            <input
+              type="text"
+              id="reset-otp"
+              name="otp"
+              inputmode="numeric"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="0 0 0 0 0 0"
+              required
+              class="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-center font-mono text-lg tracking-[0.3em] sm:tracking-[0.45em] pl-[calc(0.875rem+0.3em)] sm:pl-[calc(0.875rem+0.45em)] text-ink placeholder-mutedMeta/60 focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+            />
+          </div>
+
+          <!-- Field 2: New Password with Eye Toggle -->
+          <div>
+            <label for="reset-new-password" class="block text-xs font-medium text-ink mb-1.5">
+              New Password
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="reset-new-password"
+                name="new_password"
+                placeholder="Enter new password"
+                autocomplete="new-password"
+                required
+                class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-base sm:text-sm text-ink placeholder-mutedMeta focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+              />
+              <button
+                type="button"
+                data-toggle-password="reset-new-password"
+                aria-label="Show new password"
+                class="absolute inset-y-0 right-0 px-3 flex items-center text-mutedMeta hover:text-ink transition-colors focus:outline-none"
+              >
+                <svg class="icon-eye-open w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-closed hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                  <path d="m2 2 20 20" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Field 3: Confirm Password -->
+          <div>
+            <label for="reset-confirm-password" class="block text-xs font-medium text-ink mb-1.5">
+              Confirm Password
+            </label>
+            <input
+              type="password"
+              id="reset-confirm-password"
+              name="confirm_password"
+              placeholder="Confirm new password"
+              autocomplete="new-password"
+              required
+              class="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#D6D3D1] text-base sm:text-sm text-ink placeholder-mutedMeta focus:outline-none focus:border-oxblood focus:ring-1 focus:ring-oxblood transition-colors"
+            />
+          </div>
+
+          <!-- Inline Reset Error Message -->
+          <p id="reset-error" class="hidden text-xs text-oxblood font-medium"></p>
+
+          <!-- Inline Reset Success Banner -->
+          <div id="reset-feedback" class="hidden p-3 rounded-md bg-oxblood-tint border border-oxblood/20 text-xs text-oxblood font-medium">
+            Password updated successfully. Returning to Teacher Sign In...
+          </div>
+
+          <!-- Primary Reset Password Button -->
+          <div class="pt-1">
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40 focus:ring-offset-2 focus:ring-offset-white"
+            >
+              <!-- Monochrome Lock-Key SVG Icon -->
+              <svg class="w-4 h-4 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="11" height="9" rx="2" />
+                <path d="M6 11V7a2.5 2.5 0 0 1 5 0v4" />
+                <circle cx="18.5" cy="9.5" r="2.5" />
+                <path d="M18.5 12v7" />
+                <path d="M18.5 16H21" />
+                <path d="M18.5 18.5H20.5" />
+              </svg>
+              <span>Reset Password</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Centered Resend OTP Link -->
+        <div class="mt-5 text-center">
+          <button
+            type="button"
+            id="resend-otp-btn"
+            class="text-sm font-medium text-slateBody hover:text-ink transition-colors focus:outline-none focus:underline"
+          >
+            ← Resend OTP
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE BEHAVIORS (Campus Photo Live Tester + 3-Step Auth Modal)
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const portal = {
+        csrf: '{{ csrf_token }}',
+        state: '{% url "portal_state" %}',
+        login: '{% url "portal_login_api" %}',
+        book: '/teachers/portal/book/',
+        cancel: '/teachers/portal/cancel/',
+        notif: '/teachers/portal/notifications/',
+        readAll: '{% url "portal_notifications_read_all" %}',
+        forgot: '{% url "portal_forgot_api" %}',
+        reset: '{% url "portal_reset_api" %}',
+        change: '{% url "portal_change_password_api" %}',
+        report: '{% url "portal_report_api" %}',
+      };
+      function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+      // Django rotates the CSRF secret when a user signs in. Read the latest
+      // cookie for every POST, rather than reusing the token rendered pre-login.
+      // The server-rendered token remains a fallback for HttpOnly CSRF cookies.
+      function currentCsrfToken() {
+        const cookie = document.cookie.split('; ').find((part) => part.startsWith('csrftoken='));
+        return cookie ? decodeURIComponent(cookie.substring('csrftoken='.length)) : portal.csrf;
+      }
+      async function postJSON(url, fields={}) {
+        const body = new URLSearchParams(fields);
+        const response = await fetch(url, {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'X-CSRFToken': currentCsrfToken(), 'Accept': 'application/json' },
+          body
+        });
+        const type = response.headers.get('content-type') || '';
+        if (!type.includes('application/json')) {
+          throw new Error(response.status === 403 ? 'Security check failed. Refresh the page and try again.' :
+                          'Unexpected server response. Please refresh and try again.');
+        }
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.message || 'Request failed.');
+        return result;
+      }
+      function showFormError(el, error) {
+        el.textContent = error instanceof Error ? error.message : String(error);
+        el.classList.remove('hidden');
+      }
+      let currentlyAuthenticated = false;
+      let dashboardRefreshTimer = null;
+      let dashboardLoading = false;
+      let dashboardReady = false;
+      const bookingPending = new Set();
+
+      // -------------------------------------------------------------------
+      // 1. Authentication Modal (Sign In, Forgot Password, Enter OTP)
+      // -------------------------------------------------------------------
+      const modal = document.getElementById('login-modal');
+      const backdrop = document.getElementById('modal-backdrop');
+      const closeButton = document.getElementById('close-modal-btn');
+      const openButtons = document.querySelectorAll('[data-open-login]');
+
+      const viewSignin = document.getElementById('view-signin');
+      const viewForgot = document.getElementById('view-forgot');
+      const viewReset = document.getElementById('view-reset');
+
+      const signinForm = document.getElementById('signin-form');
+      const loginUsername = document.getElementById('login-username');
+      const loginPassword = document.getElementById('login-password');
+      const signinError = document.getElementById('signin-error');
+      const signinFeedback = document.getElementById('signin-feedback');
+      const goForgotBtn = document.getElementById('go-forgot-btn');
+
+      const forgotForm = document.getElementById('forgot-form');
+      const forgotUsername = document.getElementById('forgot-username');
+      const forgotError = document.getElementById('forgot-error');
+      const backToLoginBtn = document.getElementById('back-to-login-btn');
+
+      const resetForm = document.getElementById('reset-form');
+      const otpCountdown = document.getElementById('otp-countdown');
+      const resendNotice = document.getElementById('resend-notice');
+      const resetOtp = document.getElementById('reset-otp');
+      const resetNewPassword = document.getElementById('reset-new-password');
+      const resetConfirmPassword = document.getElementById('reset-confirm-password');
+      const resetError = document.getElementById('reset-error');
+      const resetFeedback = document.getElementById('reset-feedback');
+      const resendOtpBtn = document.getElementById('resend-otp-btn');
+
+      let timerId = null;
+      let redirectTimeoutId = null;
+
+      function resetPasswordToggles() {
+        document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+          const targetId = btn.getAttribute('data-toggle-password');
+          const input = document.getElementById(targetId);
+          if (input) input.type = 'password';
+          const openIcon = btn.querySelector('.icon-eye-open');
+          const closedIcon = btn.querySelector('.icon-eye-closed');
+          if (openIcon) openIcon.classList.remove('hidden');
+          if (closedIcon) closedIcon.classList.add('hidden');
+          btn.setAttribute('aria-label', 'Show password');
+        });
+      }
+
+      function startOtpTimer(durationSeconds = 300) {
+        clearInterval(timerId);
+        let remaining = durationSeconds;
+
+        const updateDisplay = () => {
+          const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+          const secs = String(remaining % 60).padStart(2, '0');
+          if (otpCountdown) {
+            otpCountdown.textContent = `${mins}:${secs}`;
+          }
+        };
+
+        updateDisplay();
+        timerId = setInterval(() => {
+          if (remaining > 0) {
+            remaining -= 1;
+            updateDisplay();
+          } else {
+            clearInterval(timerId);
+            if (otpCountdown) otpCountdown.textContent = 'Expired';
+          }
+        }, 1000);
+      }
+
+      function showView(viewName) {
+        clearTimeout(redirectTimeoutId);
+        viewSignin.classList.add('hidden');
+        viewForgot.classList.add('hidden');
+        viewReset.classList.add('hidden');
+
+        signinError.classList.add('hidden');
+        signinFeedback.classList.add('hidden');
+        forgotError.classList.add('hidden');
+        resetError.classList.add('hidden');
+        resetFeedback.classList.add('hidden');
+        resendNotice.classList.add('hidden');
+
+        if (viewName === 'signin') {
+          clearInterval(timerId);
+          viewSignin.classList.remove('hidden');
+          setTimeout(() => loginUsername.focus(), 40);
+        } else if (viewName === 'forgot') {
+          clearInterval(timerId);
+          viewForgot.classList.remove('hidden');
+          setTimeout(() => forgotUsername.focus(), 40);
+        } else if (viewName === 'reset') {
+          viewReset.classList.remove('hidden');
+          startOtpTimer(300);
+          setTimeout(() => resetOtp.focus(), 40);
+        }
+      }
+
+      function openModal() {
+        resetPasswordToggles();
+        loginPassword.value = '';
+        resetOtp.value = '';
+        resetNewPassword.value = '';
+        resetConfirmPassword.value = '';
+        showView('signin');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        clearInterval(timerId);
+        clearTimeout(redirectTimeoutId);
+      }
+
+      openButtons.forEach((btn) => btn.addEventListener('click', openModal));
+      closeButton.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Password Visibility Toggles
+      document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-toggle-password');
+          const input = document.getElementById(targetId);
+          if (!input) return;
+
+          const isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+
+          const openIcon = btn.querySelector('.icon-eye-open');
+          const closedIcon = btn.querySelector('.icon-eye-closed');
+          if (openIcon) openIcon.classList.toggle('hidden', isHidden);
+          if (closedIcon) closedIcon.classList.toggle('hidden', !isHidden);
+          btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+      });
+
+      // Step 1: Sign In Submission. Authentication is handled by Django.
+      signinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        signinError.classList.add('hidden');
+        signinFeedback.classList.add('hidden');
+        try {
+          const result = await postJSON(portal.login, {
+            username: loginUsername.value.trim(), password: loginPassword.value
+          });
+          if (result.admin_url) {
+            window.location.assign(result.admin_url);
+            return;
+          }
+          // Fetch an authenticated page so its masked CSRF token is fresh
+          // even when CSRF_COOKIE_HTTPONLY is enabled in Django settings.
+          window.location.assign('{% url "dashboard" %}');
+          return;
+        } catch (error) {
+          showFormError(signinError, error);
+        }
+      });
+
+
+            // Switch from Sign In -> Forgot Password (carries over entered username)
+      goForgotBtn.addEventListener('click', () => {
+        const currentUsername = loginUsername.value.trim();
+        if (currentUsername) {
+          forgotUsername.value = currentUsername;
+        }
+        showView('forgot');
+      });
+
+      // Switch from Forgot Password -> Sign In
+      backToLoginBtn.addEventListener('click', () => {
+        const enteredUsername = forgotUsername.value.trim();
+        if (enteredUsername) {
+          loginUsername.value = enteredUsername;
+        }
+        showView('signin');
+      });
+
+      // Step 2: Send the real OTP to the faculty member's registered email.
+      forgotForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        forgotError.classList.add('hidden');
+        try {
+          await postJSON(portal.forgot, { username: forgotUsername.value.trim() });
+          resetOtp.value = '';
+          resetNewPassword.value = '';
+          resetConfirmPassword.value = '';
+          resetPasswordToggles();
+          showView('reset');
+        } catch (error) {
+          showFormError(forgotError, error);
+        }
+      });
+
+
+            // Step 3: Enforce numeric-only 6-digit OTP
+      resetOtp.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+        resetError.classList.add('hidden');
+      });
+
+      // Step 3: Verify the real OTP and reset the password in Django.
+      resetForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        resetError.classList.add('hidden');
+        resetFeedback.classList.add('hidden');
+        const otp = resetOtp.value.trim();
+        const password = resetNewPassword.value;
+        const confirmation = resetConfirmPassword.value;
+        if (!/^\d{6}$/.test(otp)) {
+          showFormError(resetError, 'Please enter the 6-digit OTP sent to your email.');
+          return;
+        }
+        if (password !== confirmation) {
+          showFormError(resetError, 'New password and confirmation do not match.');
+          return;
+        }
+        try {
+          const result = await postJSON(portal.reset, {
+            otp, new_password: password, confirm_password: confirmation
+          });
+          clearInterval(timerId);
+          resetFeedback.textContent = result.message;
+          resetFeedback.classList.remove('hidden');
+          loginUsername.value = forgotUsername.value.trim();
+          loginPassword.value = '';
+          redirectTimeoutId = setTimeout(() => {
+            resetPasswordToggles();
+            showView('signin');
+          }, 1600);
+        } catch (error) {
+          showFormError(resetError, error);
+        }
+      });
+
+      // Step 3: Real resend, with server-side cooldown and a new OTP.
+      resendOtpBtn.addEventListener('click', async () => {
+        resendNotice.classList.add('hidden');
+        resetError.classList.add('hidden');
+        try {
+          await postJSON(portal.forgot, { username: forgotUsername.value.trim() });
+          resetOtp.value = '';
+          resendNotice.classList.remove('hidden');
+          startOtpTimer(300);
+          resetOtp.focus();
+        } catch (error) {
+          showFormError(resetError, error);
+        }
+      });
+
+
+            // -------------------------------------------------------------------
+      // 3. Teacher Dashboard, Notifications, Change Password & Toast Logic
+      // -------------------------------------------------------------------
+      const landingView = document.getElementById('landing-view');
+      const dashboardView = document.getElementById('dashboard-view');
+      const changePasswordView = document.getElementById('change-password-view');
+      const dashTeacherNameEl = document.getElementById('dash-teacher-name');
+      const toastContainer = document.getElementById('toast-container');
+
+      // Dashboard state is populated exclusively from authenticated Django data.
+      const dashboardState = {
+        teacherName: '', teacherRole: '', sessionName: '',
+        hasSession: false, isSplitSession: false, sessionMode: 'single', sessionKind: '',
+        shiftFilter: 'ALL', splitPhase: 'before', deadlineSeconds: 0,
+        deadlineISO: null, deadlineLabel: '',
+        singleQuota: 0, splitBeforeQuota: 0, splitAfterQuota: 0,
+        relaxedDuties: 0, singleSlots: [], singleBookings: [],
+        splitSlots: [], splitBookings: [], finalizedDuties: [],
+        notifications: [], bookingsBySlot: {}, canBook: true,
+      };
+
+      function applyDashboardData(data) {
+        const session = data.session;
+        const bookings = data.bookings || [];
+        const slots = data.slots || [];
+        dashboardState.hasSession = !!session;
+        dashboardState.sessionMode = session ? session.mode : 'single';
+        dashboardState.isSplitSession = !!(session && (session.is_split || session.mode === 'split'));
+        dashboardState.sessionName = session ? session.name : 'No active session';
+        dashboardState.sessionKind = dashboardState.isSplitSession ? 'Split Session' : 'Non-split Session';
+        dashboardState.deadlineISO = session && session.deadline;
+        dashboardState.deadlineLabel = session ? session.deadline_label : 'No deadline';
+        dashboardState.deadlineSeconds = dashboardState.deadlineISO
+          ? Math.max(0, Math.floor((new Date(dashboardState.deadlineISO).getTime() - Date.now()) / 1000)) : 0;
+        dashboardState.teacherName = data.teacher.name;
+        dashboardState.teacherRole = data.teacher.role;
+        dashboardState.canBook = session ? session.can_book !== false : false;
+        if (dashboardState.isSplitSession && session.allocation_v2) {
+          const allowed = session.eligible_pools || [];
+          if (!allowed.includes(dashboardState.splitPhase === 'after' ? 2 : 1)) {
+            dashboardState.splitPhase = allowed.includes(1) ? 'before' : 'after';
+          }
+        } else if (dashboardState.isSplitSession && data.teacher.role_code === 'guest') {
+          dashboardState.splitPhase = 'after';
+        }
+        dashboardState.singleQuota = data.quotas.total;
+        dashboardState.splitBeforeQuota = data.quotas.before;
+        dashboardState.splitAfterQuota = data.quotas.after;
+        dashboardState.relaxedDuties = data.quotas.relaxed;
+        dashboardState.allocationV2 = !!(session && session.allocation_v2);
+        dashboardState.singleSlots = slots;
+        dashboardState.splitSlots = slots;
+        dashboardState.singleBookings = bookings.map(b => b.slot_id);
+        dashboardState.splitBookings = bookings.map(b => b.slot_id);
+        dashboardState.bookingsBySlot = Object.fromEntries(bookings.map(b => [b.slot_id, b]));
+        dashboardState.finalizedDuties = bookings.map(b => ({
+          date: b.date, day: b.day, shift: b.shift, timing: b.timing, type: b.type
+        }));
+        dashboardState.notifications = data.notifications || [];
+        dashTeacherNameEl.textContent = dashboardState.teacherName;
+        const role = document.getElementById('dash-teacher-role');
+        if (role) role.textContent = dashboardState.teacherRole;
+        const term = document.getElementById('dash-academic-term');
+        if (term) term.textContent = dashboardState.sessionName;
+        const sessionReport = document.getElementById('completed-session-name');
+        if (sessionReport) sessionReport.textContent = dashboardState.sessionName;
+        const count = document.getElementById('completed-duty-count');
+        if (count) count.textContent = `${bookings.length} Duties Recorded`;
+        dashboardReady = true;
+      }
+
+      async function reloadDashboard({quiet=false}={}) {
+        if (dashboardLoading) return;
+        dashboardLoading = true;
+        try {
+          const response = await fetch(portal.state, {
+            credentials: 'same-origin', headers: {'Accept': 'application/json'}
+          });
+          const data = await response.json();
+          if (!response.ok || !data.ok) {
+            if (response.status === 401) {
+              currentlyAuthenticated = false;
+              switchPrimaryView('landing');
+              openModal();
+            }
+            throw new Error(data.message || 'Unable to load the dashboard.');
+          }
+          currentlyAuthenticated = true;
+          applyDashboardData(data);
+          renderDashboard();
+        } catch (error) {
+          if (!quiet) showToast({title: 'Unable to load dashboard', detail: error.message, variant:'neutral'});
+          throw error;
+        } finally { dashboardLoading = false; }
+      }
+
+
+            // Live Deadline Countdown Interval
+      let deadlineIntervalId = null;
+
+      function formatDeadlineCountdown(totalSecs) {
+        if (totalSecs <= 0) return '0d 0h 0m 0s';
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+        return `${days}d ${hours}h ${mins}m ${secs}s`;
+      }
+
+      function startDashboardCountdown() {
+        clearInterval(deadlineIntervalId);
+        deadlineIntervalId = setInterval(() => {
+          if (dashboardState.sessionMode === 'completed') return;
+          const badge = document.getElementById('deadline-countdown-badge');
+          if (dashboardState.deadlineISO) {
+            dashboardState.deadlineSeconds = Math.max(0,
+              Math.floor((new Date(dashboardState.deadlineISO).getTime() - Date.now()) / 1000));
+            if (badge && dashboardState.sessionMode !== 'closed')
+              badge.textContent = formatDeadlineCountdown(dashboardState.deadlineSeconds);
+          }
+          if (dashboardState.deadlineSeconds === 0 && dashboardState.hasSession &&
+              dashboardState.sessionMode !== 'closed' && !dashboardLoading) {
+            // Avoid showing stale availability immediately after a deadline.
+            const now = Date.now();
+            if (!startDashboardCountdown.lastRefresh || now - startDashboardCountdown.lastRefresh > 25000) {
+              startDashboardCountdown.lastRefresh = now;
+              reloadDashboard({quiet:true}).catch(() => {});
+            }
+          }
+        }, 1000);
+      }
+
+      // Escape all server-derived strings before use in original HTML templates.
+
+
+            // Floating Toast Helper (Supports Undo Action)
+      function showToast({ title, detail, variant = 'success', undoCallback = null }) {
+        const toast = document.createElement('div');
+        toast.className =
+          'toast-item pointer-events-auto bg-white border border-stoneHairline rounded-lg p-3.5 shadow-md flex items-start justify-between gap-3';
+
+        const accentColor = variant === 'neutral' ? 'text-ink bg-[#F5F5F4]' : 'text-oxblood bg-oxblood-tint';
+        const iconSvg =
+          variant === 'neutral'
+            ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+            : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>`;
+
+        toast.innerHTML = `
+          <div class="flex items-start gap-2.5 min-w-0">
+            <div class="w-6 h-6 rounded-md ${accentColor} flex items-center justify-center shrink-0 mt-0.5">
+              ${iconSvg}
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink">${escapeHtml(title)}</p>
+              ${detail ? `<p class="mt-0.5 text-xs text-slateBody leading-snug">${escapeHtml(detail)}</p>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${
+              undoCallback
+                ? `<button type="button" class="toast-undo-btn px-2 py-1 rounded border border-stoneHairline bg-alabaster hover:bg-[#F5F5F4] text-[11px] font-semibold text-oxblood transition-colors">Undo</button>`
+                : ''
+            }
+            <button type="button" aria-label="Dismiss notification" class="toast-close-btn w-6 h-6 rounded hover:bg-alabaster flex items-center justify-center text-mutedMeta hover:text-ink transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        `;
+
+        const dismiss = () => {
+          if (!toast.parentNode) return;
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-6px)';
+          toast.style.transition = 'opacity 0.16s ease, transform 0.16s ease';
+          setTimeout(() => {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 160);
+        };
+
+        const closeBtn = toast.querySelector('.toast-close-btn');
+        closeBtn.addEventListener('click', dismiss);
+
+        if (undoCallback) {
+          const undoBtn = toast.querySelector('.toast-undo-btn');
+          undoBtn.addEventListener('click', () => {
+            undoCallback();
+            dismiss();
+          });
+        }
+
+        // Keep max 3 toasts visible
+        while (toastContainer.children.length >= 3) {
+          toastContainer.removeChild(toastContainer.firstChild);
+        }
+        toastContainer.appendChild(toast);
+
+        setTimeout(dismiss, 4500);
+      }
+
+      // View Navigation Helpers
+      function switchPrimaryView(viewName) {
+        landingView.classList.add('hidden');
+        dashboardView.classList.add('hidden');
+        changePasswordView.classList.add('hidden');
+
+        if (viewName === 'landing') {
+          window.history.replaceState(null, '', '/');
+          landingView.classList.remove('hidden');
+          clearInterval(deadlineIntervalId);
+        } else if (viewName === 'dashboard') {
+          window.history.replaceState(null, '', '/teachers/dashboard/');
+          dashboardView.classList.remove('hidden');
+          renderDashboard();
+          startDashboardCountdown();
+        } else if (viewName === 'change-password') {
+          window.history.replaceState(null, '', '/teachers/change-password/');
+          changePasswordView.classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      async function enterDashboard(teacherName) {
+        await reloadDashboard();
+        switchPrimaryView('dashboard');
+        if (!dashboardRefreshTimer) {
+          dashboardRefreshTimer = setInterval(() => {
+            if (currentlyAuthenticated && !dashboardView.classList.contains('hidden')) {
+              reloadDashboard({quiet:true}).catch(() => {});
+            }
+          }, 30000);
+        }
+      }
+
+
+            // -------------------------------------------------------------------
+      // Notifications Popover Rendering & Interaction
+      // -------------------------------------------------------------------
+      const notifBellBtn = document.getElementById('notif-bell-btn');
+      const notifPopover = document.getElementById('notif-popover');
+      const notifBadge = document.getElementById('notif-badge');
+      const notifList = document.getElementById('notif-list');
+      const markAllReadBtn = document.getElementById('mark-all-read-btn');
+
+      function renderNotifications() {
+        const unreadCount = dashboardState.notifications.filter((n) => n.unread).length;
+        if (unreadCount > 0) {
+          notifBadge.textContent = unreadCount;
+          notifBadge.classList.remove('hidden');
+          notifBadge.classList.add('flex');
+        } else {
+          notifBadge.classList.add('hidden');
+          notifBadge.classList.remove('flex');
+        }
+
+        notifList.innerHTML = dashboardState.notifications
+          .map(
+            (n) => `
+            <button
+              type="button"
+              data-notif-id="${n.id}"
+              class="w-full text-left px-4 py-3.5 hover:bg-alabaster transition-colors flex items-start gap-3 ${
+                n.unread ? 'bg-white' : 'bg-alabaster/40'
+              }"
+            >
+              <div class="w-8 h-8 rounded-md border border-stoneHairline bg-alabaster flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="6" r="2.5" />
+                  <circle cx="18" cy="18" r="2.5" stroke="#881337" />
+                  <path d="M6 8.5v4a3 3 0 0 0 3 3h6.5" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-ink">${escapeHtml(n.title)}</span>
+                  ${
+                    n.unread
+                      ? '<span class="w-2 h-2 rounded-full bg-oxblood shrink-0" title="Unread"></span>'
+                      : ''
+                  }
+                </div>
+                <p class="mt-0.5 text-xs text-slateBody leading-relaxed">${escapeHtml(n.message)}</p>
+                <p class="mt-1 text-[11px] text-mutedMeta tabular-nums">${escapeHtml(n.timestamp)}</p>
+              </div>
+            </button>
+          `
+          )
+          .join('');
+
+        notifList.querySelectorAll('[data-notif-id]').forEach((item) => {
+          item.addEventListener('click', () => {
+            const id = item.getAttribute('data-notif-id');
+            const target = dashboardState.notifications.find((n) => n.id === id);
+            if (target && target.unread) {
+              postJSON(`${portal.notif}${encodeURIComponent(id)}/read/`).then(() => {
+                target.unread = false;
+                renderNotifications();
+              }).catch(error => showToast({title:'Notification update failed',detail:error.message,variant:'neutral'}));
+            }
+          });
+        });
+      }
+
+      notifBellBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !notifPopover.classList.contains('hidden');
+        notifPopover.classList.toggle('hidden', isOpen);
+        notifBellBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      markAllReadBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        postJSON(portal.readAll).then(() => {
+          dashboardState.notifications.forEach((n) => { n.unread = false; });
+          renderNotifications();
+        }).catch(error => showToast({title:'Notification update failed',detail:error.message,variant:'neutral'}));
+      });
+
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('notif-wrapper');
+        if (wrapper && !wrapper.contains(e.target) && !notifPopover.classList.contains('hidden')) {
+          notifPopover.classList.add('hidden');
+          notifBellBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // Dashboard Rendering (Summary Strip, Slots, My Bookings, Report)
+      // -------------------------------------------------------------------
+      function renderDashboard() {
+        renderNotifications();
+        updateFilterButtons();
+        const completed = dashboardState.sessionMode === 'completed';
+        document.getElementById('summary-strip').classList.toggle('hidden', completed);
+        if (!completed) renderSummaryStrip();
+        renderDeadlineBanner();
+
+        const workspace = document.getElementById('booking-workspace');
+        const completedSection = document.getElementById('session-completed-section');
+
+        if (completed) {
+          workspace.classList.add('hidden');
+          completedSection.classList.remove('hidden');
+          renderCompletedReportTable();
+        } else {
+          completedSection.classList.add('hidden');
+          workspace.classList.remove('hidden');
+          renderAvailableSlots();
+          renderMyBookings();
+        }
+      }
+
+      function updateFilterButtons() {
+        document.querySelectorAll('.shift-filter-btn').forEach((btn) => {
+          const shift = btn.getAttribute('data-shift-filter');
+          const active = shift === dashboardState.shiftFilter;
+          btn.className = active
+            ? 'shift-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-center bg-[#18181B] text-white transition-colors'
+            : 'shift-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-center bg-white border border-stoneHairline text-slateBody hover:text-ink transition-colors';
+        });
+
+        const phaseTabsWrapper = document.getElementById('split-phase-tabs');
+        if (dashboardState.isSplitSession) {
+          phaseTabsWrapper.classList.remove('hidden');
+          const beforeCount = dashboardState.splitBookings.filter((id) =>
+            dashboardState.splitSlots.find((s) => s.id === id && s.phase === 'before')
+          ).length;
+          const afterCount = dashboardState.splitBookings.filter((id) =>
+            dashboardState.splitSlots.find((s) => s.id === id && s.phase === 'after')
+          ).length;
+
+          document.getElementById('tab-before-badge').textContent = `${beforeCount}/${dashboardState.splitBeforeQuota}`;
+          document.getElementById('tab-after-badge').textContent = `${afterCount}/${dashboardState.splitAfterQuota}`;
+
+          document.querySelectorAll('.phase-tab-btn').forEach((btn) => {
+            const phase = btn.getAttribute('data-phase-tab');
+            const active = phase === dashboardState.splitPhase;
+            btn.className = active
+              ? 'phase-tab-btn px-3 py-2 rounded-md text-xs font-medium bg-oxblood-tint border border-oxblood/30 text-oxblood transition-colors flex items-center justify-center sm:justify-start gap-1.5'
+              : 'phase-tab-btn px-3 py-2 rounded-md text-xs font-medium bg-white border border-stoneHairline text-slateBody hover:text-ink transition-colors flex items-center justify-center sm:justify-start gap-1.5';
+          });
+        } else {
+          phaseTabsWrapper.classList.add('hidden');
+        }
+      }
+
+      function renderSummaryStrip() {
+        const grid = document.getElementById('summary-strip-grid');
+
+        if (dashboardState.isSplitSession) {
+          const totalAllocated = dashboardState.splitBeforeQuota + dashboardState.splitAfterQuota;
+          const beforeUsed = dashboardState.splitBookings.filter((id) =>
+            dashboardState.splitSlots.find((s) => s.id === id && s.phase === 'before')
+          ).length;
+          const afterUsed = dashboardState.splitBookings.filter((id) =>
+            dashboardState.splitSlots.find((s) => s.id === id && s.phase === 'after')
+          ).length;
+          const totalUsed = beforeUsed + afterUsed;
+          const beforeRemaining = dashboardState.splitBeforeQuota - beforeUsed;
+          const afterRemaining = dashboardState.splitAfterQuota - afterUsed;
+          const beforePct = dashboardState.splitBeforeQuota ? Math.round((beforeUsed / dashboardState.splitBeforeQuota) * 100) : 0;
+          const afterPct = dashboardState.splitAfterQuota ? Math.round((afterUsed / dashboardState.splitAfterQuota) * 100) : 0;
+
+          grid.className =
+            'grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 divide-x divide-stoneHairline';
+
+          grid.innerHTML = `
+            <!-- 1. Pool 1 Duties -->
+            <div class="p-3.5 sm:p-5">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                Pool 1
+              </div>
+              <div class="mt-1 sm:mt-1.5 flex items-baseline gap-1.5 sm:gap-2.5 flex-wrap">
+                <span class="text-xl sm:text-2xl font-semibold text-ink tabular-nums">${dashboardState.splitBeforeQuota}</span>
+                <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded bg-oxblood-tint text-oxblood text-[10px] sm:text-[11px] font-medium tabular-nums">
+                  ${beforeUsed}/${dashboardState.splitBeforeQuota} used · ${beforeRemaining} left
+                </span>
+              </div>
+              <div class="mt-2 sm:mt-2.5 w-full h-1 bg-[#EFECE6] rounded-full overflow-hidden">
+                <div class="h-full bg-oxblood transition-all duration-200" style="width: ${beforePct}%"></div>
+              </div>
+            </div>
+
+            <!-- 2. Pool 2 Duties -->
+            <div class="p-3.5 sm:p-5">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                Pool 2
+              </div>
+              <div class="mt-1 sm:mt-1.5 flex items-baseline gap-1.5 sm:gap-2.5 flex-wrap">
+                <span class="text-xl sm:text-2xl font-semibold text-ink tabular-nums">${dashboardState.splitAfterQuota}</span>
+                <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded bg-oxblood-tint text-oxblood text-[10px] sm:text-[11px] font-medium tabular-nums">
+                  ${afterUsed}/${dashboardState.splitAfterQuota} used · ${afterRemaining} left
+                </span>
+              </div>
+              <div class="mt-2 sm:mt-2.5 w-full h-1 bg-[#EFECE6] rounded-full overflow-hidden">
+                <div class="h-full bg-oxblood transition-all duration-200" style="width: ${afterPct}%"></div>
+              </div>
+            </div>
+
+            <!-- 3. My Bookings -->
+            <div class="p-3.5 sm:p-5">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                My Bookings
+              </div>
+              <div class="mt-1 sm:mt-1.5 flex items-baseline gap-2 flex-wrap">
+                <span class="text-xl sm:text-2xl font-semibold text-ink tabular-nums">${totalUsed}</span>
+                <span class="text-[11px] sm:text-xs text-slateBody tabular-nums">${totalUsed} of ${totalAllocated} used</span>
+              </div>
+            </div>
+
+            <!-- 4. Relaxed Duties -->
+            <div class="p-3.5 sm:p-5">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                ${dashboardState.allocationV2 ? "Practical Credits" : "Relaxed Duties"}
+              </div>
+              <div class="mt-1 sm:mt-1.5 flex items-baseline gap-2 flex-wrap">
+                <span class="text-xl sm:text-2xl font-semibold text-ink tabular-nums">${dashboardState.relaxedDuties}</span>
+                <span class="text-[11px] sm:text-xs text-slateBody">Exemption</span>
+              </div>
+            </div>
+
+            <!-- 5. Active Session -->
+            <div class="col-span-2 lg:col-span-1 p-3.5 sm:p-5 bg-alabaster/50 lg:bg-white">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                Active Session
+              </div>
+              <div class="mt-1 sm:mt-1.5 flex items-baseline justify-between lg:block">
+                <div class="text-sm sm:text-base font-semibold text-ink tracking-tight">${escapeHtml(dashboardState.sessionName)}</div>
+                <div class="text-[11px] sm:text-xs text-slateBody lg:mt-0.5">${escapeHtml(dashboardState.sessionKind)}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          // Single-month session (open or booking deadline closed)
+          const totalAllocated = dashboardState.singleQuota;
+          const used = dashboardState.singleBookings.length;
+          const remaining = Math.max(0, totalAllocated - used);
+          const pct = totalAllocated ? Math.round((used / totalAllocated) * 100) : 0;
+          const subLabel = dashboardState.sessionMode === 'closed'
+            ? 'Booking window closed' : 'Confirmed slots';
+
+          grid.className =
+            'grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-stoneHairline';
+
+          grid.innerHTML = `
+            <!-- 1. Allocated Duties -->
+            <div class="p-3.5 sm:p-5">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                Allocated Duties
+              </div>
+              <div class="mt-1 sm:mt-1.5 flex items-baseline gap-1.5 sm:gap-2.5 flex-wrap">
+                <span class="text-xl sm:text-2xl font-semibold text-ink tabular-nums">${totalAllocated}</span>
+                <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded bg-oxblood-tint text-oxblood text-[10px] sm:text-xs font-medium tabular-nums">
+                  ${used}/${totalAllocated} used · ${remaining} left
+                </span>
+              </div>
+              <div class="mt-2 sm:mt-2.5 w-full h-1 bg-[#EFECE6] rounded-full overflow-hidden">
+                <div class="h-full bg-oxblood transition-all duration-200" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <!-- 2. My Bookings -->
+            <div class="p-3.5 sm:p-5">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                My Bookings
+              </div>
+              <div class="mt-1 sm:mt-1.5 flex items-baseline gap-2 flex-wrap">
+                <span class="text-xl sm:text-2xl font-semibold text-ink tabular-nums">${used}</span>
+                <span class="text-[11px] sm:text-xs text-slateBody">${subLabel}</span>
+              </div>
+            </div>
+
+            <!-- 3. Relaxed Duties -->
+            <div class="p-3.5 sm:p-5">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                ${dashboardState.allocationV2 ? "Practical Credits" : "Relaxed Duties"}
+              </div>
+              <div class="mt-1 sm:mt-1.5 flex items-baseline gap-2 flex-wrap">
+                <span class="text-xl sm:text-2xl font-semibold text-ink tabular-nums">${dashboardState.relaxedDuties}</span>
+                <span class="text-[11px] sm:text-xs text-slateBody">Exemption</span>
+              </div>
+            </div>
+
+            <!-- 4. Active Session -->
+            <div class="p-3.5 sm:p-5">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedMeta">
+                Active Session
+              </div>
+              <div class="mt-1 sm:mt-1.5">
+                <div class="text-sm sm:text-base font-semibold text-ink tracking-tight">${escapeHtml(dashboardState.sessionName)}</div>
+                <div class="text-[11px] sm:text-xs text-slateBody mt-0.5">${escapeHtml(dashboardState.sessionKind)}</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function renderDeadlineBanner() {
+        const banner = document.getElementById('deadline-banner');
+        const dateText = document.getElementById('deadline-date-text');
+        const badge = document.getElementById('deadline-countdown-badge');
+        if (!dashboardState.hasSession || dashboardState.sessionMode === 'completed') {
+          banner.classList.add('hidden');
+          return;
+        }
+        banner.classList.remove('hidden');
+        dateText.textContent = dashboardState.deadlineLabel;
+        if (dashboardState.sessionMode === 'closed') {
+          badge.textContent = 'Closed';
+          badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded bg-[#F5F5F4] border border-stoneHairline text-slateBody font-semibold text-xs';
+        } else {
+          badge.textContent = formatDeadlineCountdown(dashboardState.deadlineSeconds);
+          badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded bg-oxblood-tint border border-oxblood/20 text-oxblood font-mono font-semibold text-xs tabular-nums';
+        }
+      }
+
+
+            function renderAvailableSlots() {
+        const headingEl = document.getElementById('slots-heading');
+        const countEl = document.getElementById('visible-slots-count');
+        const listEl = document.getElementById('available-slots-list');
+
+        const isSplit = dashboardState.isSplitSession;
+        const isClosed = dashboardState.sessionMode === 'closed';
+
+        if (isSplit) {
+          headingEl.textContent =
+            dashboardState.splitPhase === 'before' ? 'Pool 1 Slots' : 'Pool 2 Slots';
+        } else {
+          headingEl.textContent = 'Available Slots';
+        }
+
+        let slots = isSplit
+          ? dashboardState.splitSlots.filter((s) => s.phase === dashboardState.splitPhase)
+          : dashboardState.singleSlots;
+
+        if (dashboardState.shiftFilter !== 'ALL') {
+          slots = slots.filter((s) => s.shift === dashboardState.shiftFilter);
+        }
+
+        countEl.textContent = `${slots.length} ${slots.length === 1 ? 'slot' : 'slots'}`;
+
+        if (slots.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-10 text-center">
+              <p class="text-sm font-medium text-ink">${dashboardState.hasSession ? 'No slots match this shift filter' : 'No active exam session'}</p>
+              <p class="mt-1 text-xs text-mutedMeta">Switch to "All Shifts" to view all scheduled exam sessions.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const bookedIds = isSplit ? dashboardState.splitBookings : dashboardState.singleBookings;
+
+        listEl.innerHTML = slots
+          .map((slot) => {
+            const isBooked = bookedIds.includes(slot.id);
+            const slotClosed = isClosed || slot.closed;
+            const displaySeats = slot.seats;
+
+            const shiftBadge =
+              slot.shift === 'Morning'
+                ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/90 text-amber-900 text-xs font-medium">Morning</span>`
+                : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs font-medium">Evening</span>`;
+
+            let actionHtml = '';
+            if (slotClosed) {
+              actionHtml = `
+                <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-md bg-[#F5F5F4] border border-stoneHairline text-mutedMeta text-xs font-medium min-w-[78px] sm:min-w-[96px]">
+                  Closed
+                </span>
+              `;
+            } else if (isBooked) {
+              actionHtml = `
+                <span class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-md bg-[#F5F5F4] border border-stoneHairline text-slateBody text-xs font-medium min-w-[78px] sm:min-w-[96px]">
+                  <svg class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Booked</span>
+                </span>
+              `;
+            } else if ((!dashboardState.canBook || slot.can_book === false)) {
+              actionHtml = '<span class="inline-flex px-3 py-1.5 text-xs text-mutedMeta">Not eligible / quota reached</span>';
+            } else if (displaySeats <= 0) {
+              actionHtml = `
+                <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-md bg-[#F5F5F4] border border-stoneHairline text-mutedMeta text-xs font-medium min-w-[78px] sm:min-w-[96px]">
+                  Full
+                </span>
+              `;
+            } else {
+              actionHtml = `
+                <button
+                  type="button"
+                  data-book-slot="${slot.id}"
+                  class="inline-flex items-center justify-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-md bg-[#18181B] hover:bg-[#27272A] active:scale-[0.99] text-white text-xs font-medium min-w-[78px] sm:min-w-[96px] transition-all focus:outline-none focus:ring-2 focus:ring-oxblood/40"
+                >
+                  Book Slot
+                </button>
+              `;
+            }
+
+            return `
+              <div class="px-3.5 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-2.5 sm:gap-4 hover:bg-alabaster/60 transition-colors">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    ${shiftBadge}
+                    <span class="text-xs sm:text-sm font-semibold text-ink tabular-nums">${escapeHtml(slot.date)}</span>
+                    <span class="hidden sm:inline text-xs text-mutedMeta tabular-nums">· ${escapeHtml(slot.day)} · ${escapeHtml(slot.timing)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slateBody tabular-nums">
+                    <span class="sm:hidden text-mutedMeta">${escapeHtml(slot.timing)} ·</span>
+                    <span>Seats: <strong class="font-semibold text-ink">${displaySeats}</strong></span>
+                    ${slotClosed ? '<span class="text-mutedMeta">· Booking closed</span>' : ''}
+                  </div>
+                </div>
+
+                <div class="shrink-0">
+                  ${actionHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-book-slot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const slotId = btn.getAttribute('data-book-slot');
+            bookSlot(slotId);
+          });
+        });
+      }
+
+      function renderMyBookings() {
+        const badgeEl = document.getElementById('my-bookings-badge');
+        const containerEl = document.getElementById('my-bookings-container');
+
+        if (dashboardState.sessionMode === 'closed') {
+          badgeEl.textContent = `${dashboardState.finalizedDuties.length} / ${dashboardState.isSplitSession ? dashboardState.splitBeforeQuota + dashboardState.splitAfterQuota : dashboardState.singleQuota}`;
+          containerEl.innerHTML = `
+            <div class="px-4 py-2.5 bg-alabaster border-b border-stoneHairline text-[11px] text-slateBody flex items-center justify-between">
+              <span>Booking window closed — changes unavailable</span>
+              <span class="font-semibold text-ink">Locked</span>
+            </div>
+            <div class="divide-y divide-stoneHairline max-h-[460px] overflow-y-auto">
+              ${dashboardState.finalizedDuties
+                .map(
+                  (d) => `
+                  <div class="px-4 py-3 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs font-semibold text-ink tabular-nums">${d.date}</div>
+                      <div class="mt-1 flex items-center gap-1.5">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                          d.shift === 'Morning'
+                            ? 'bg-amber-50 border border-amber-200 text-amber-900'
+                            : 'bg-slate-100 border border-slate-200 text-slate-800'
+                        }">${d.shift}</span>
+                        <span class="text-[11px] text-mutedMeta">${escapeHtml(d.type)}</span>
+                      </div>
+                    </div>
+                    <span class="px-2 py-1 rounded bg-[#F5F5F4] border border-stoneHairline text-[11px] font-medium text-mutedMeta">
+                      Confirmed
+                    </span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          `;
+          return;
+        }
+
+        const isSplit = dashboardState.isSplitSession;
+        const totalQuota = isSplit
+          ? dashboardState.splitBeforeQuota + dashboardState.splitAfterQuota
+          : dashboardState.singleQuota;
+        const bookedIds = isSplit ? dashboardState.splitBookings : dashboardState.singleBookings;
+        const sourceSlots = isSplit ? dashboardState.splitSlots : dashboardState.singleSlots;
+
+        badgeEl.textContent = `${bookedIds.length} / ${totalQuota}`;
+
+        if (bookedIds.length === 0) {
+          containerEl.innerHTML = `
+            <div class="px-6 py-12 text-center">
+              <div class="w-10 h-10 rounded-md border border-stoneHairline bg-alabaster flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-mutedMeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <p class="text-sm font-medium text-ink">No bookings yet</p>
+              <p class="mt-1 text-xs text-mutedMeta leading-relaxed">
+                Select an available shift from the schedule to confirm your invigilation duty.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const bookedSlotObjects = bookedIds
+          .map((id) => sourceSlots.find((s) => s.id === id))
+          .filter(Boolean);
+
+        containerEl.innerHTML = `
+          <div class="divide-y divide-stoneHairline">
+            ${bookedSlotObjects
+              .map((slot) => {
+                const shiftPill =
+                  slot.shift === 'Morning'
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium">Morning</span>`
+                    : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-medium">Evening</span>`;
+
+                const phaseTag = isSplit
+                  ? `<span class="text-[11px] text-mutedMeta">· ${
+                      slot.phase === 'before' ? 'Pool 1' : 'Pool 2'
+                    }</span>`
+                  : '';
+
+                return `
+                  <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs sm:text-sm font-semibold text-ink tabular-nums">${slot.date}</div>
+                      <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                        ${shiftPill}
+                        ${phaseTag}
+                      </div>
+                    </div>
+
+                    ${slot.closed ? '<span class="px-2 py-1 text-xs text-mutedMeta">Locked</span>' : `
+                    <button
+                      type="button"
+                      data-cancel-slot="${slot.id}"
+                      class="px-3 py-1.5 rounded-md border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-oxblood text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-oxblood/40"
+                    >
+                      Cancel
+                    </button>`}
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        containerEl.querySelectorAll('[data-cancel-slot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const slotId = btn.getAttribute('data-cancel-slot');
+            cancelSlot(slotId);
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // Interactive Booking & Cancellation Actions (with Undo)
+      // -------------------------------------------------------------------
+      async function bookSlot(slotId, silent = false) {
+        if (bookingPending.has(slotId)) return;
+        bookingPending.add(slotId);
+        try {
+          const result = await postJSON(`${portal.book}${encodeURIComponent(slotId)}/`);
+          await reloadDashboard();
+          if (!silent) {
+            showToast({
+              title: 'Slot booked successfully', detail: result.message,
+              undoCallback: () => {
+                const booking = dashboardState.bookingsBySlot[slotId];
+                if (booking && !booking.closed) cancelSlot(slotId, true);
+              }
+            });
+          }
+        } catch (error) {
+          showToast({title: 'Booking not completed', detail: error.message, variant: 'neutral'});
+          await reloadDashboard({quiet:true}).catch(() => {});
+        } finally {bookingPending.delete(slotId);}
+      }
+
+      async function cancelSlot(slotId, silent = false) {
+        if (bookingPending.has(slotId)) return;
+        const booking = dashboardState.bookingsBySlot[slotId];
+        if (!booking || booking.closed) return;
+        bookingPending.add(slotId);
+        try {
+          const result = await postJSON(`${portal.cancel}${encodeURIComponent(booking.id)}/`);
+          await reloadDashboard();
+          if (!silent) {
+            showToast({
+              title: 'Booking cancelled', detail: result.message, variant: 'neutral',
+              undoCallback: () => bookSlot(slotId, true)
+            });
+          }
+        } catch (error) {
+          showToast({title: 'Cancellation not completed', detail: error.message, variant: 'neutral'});
+          await reloadDashboard({quiet:true}).catch(() => {});
+        } finally {bookingPending.delete(slotId);}
+      }
+
+
+            // -------------------------------------------------------------------
+      // Session Completed Duty Report Table & File Download
+      // -------------------------------------------------------------------
+      function renderCompletedReportTable() {
+        const tbody = document.getElementById('completed-report-tbody');
+        tbody.innerHTML = dashboardState.finalizedDuties
+          .map(
+            (duty) => `
+            <tr class="bg-white hover:bg-alabaster/60">
+              <td class="py-2.5 px-3.5 font-medium text-ink">${escapeHtml(duty.date)} <span class="text-mutedMeta font-normal">(${escapeHtml(duty.day)})</span></td>
+              <td class="py-2.5 px-3.5 text-slateBody">${escapeHtml(duty.shift)} · ${escapeHtml(duty.timing)}</td>
+              <td class="py-2.5 px-3.5 text-slateBody">${escapeHtml(duty.type)}</td>
+              <td class="py-2.5 px-3.5 text-right">
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-medium">
+                  Completed
+                </span>
+              </td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+
+      document.getElementById('download-report-btn').addEventListener('click', () => {
+        if (dashboardState.sessionMode !== 'completed' || !dashboardState.finalizedDuties.length) {
+          showToast({title:'No completed duty report', detail:'The report will be available after the official session is completed.', variant:'neutral'});
+          return;
+        }
+        window.location.assign(portal.report);
+      });
+
+
+            // -------------------------------------------------------------------
+      // Shift/phase filters and navigation (no developer preview controls)
+      // -------------------------------------------------------------------
+
+      document.querySelectorAll('.shift-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dashboardState.shiftFilter = btn.getAttribute('data-shift-filter');
+          updateFilterButtons();
+          renderAvailableSlots();
+        });
+      });
+
+      document.querySelectorAll('.phase-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dashboardState.splitPhase = btn.getAttribute('data-phase-tab');
+          updateFilterButtons();
+          renderAvailableSlots();
+        });
+      });
+
+      // Change Password Screen Navigation & Validation
+      const cpForm = document.getElementById('change-password-form');
+      const cpCurrent = document.getElementById('cp-current-password');
+      const cpNew = document.getElementById('cp-new-password');
+      const cpConfirm = document.getElementById('cp-confirm-password');
+      const cpError = document.getElementById('cp-error');
+      const cpSuccess = document.getElementById('cp-success');
+
+      document.getElementById('open-change-password-btn').addEventListener('click', () => {
+        cpCurrent.value = '';
+        cpNew.value = '';
+        cpConfirm.value = '';
+        cpError.classList.add('hidden');
+        cpSuccess.classList.add('hidden');
+        resetPasswordToggles();
+        switchPrimaryView('change-password');
+      });
+
+      document.getElementById('cp-header-back-btn').addEventListener('click', () => {
+        switchPrimaryView('dashboard');
+      });
+
+      document.getElementById('cp-footer-back-btn').addEventListener('click', () => {
+        switchPrimaryView('dashboard');
+      });
+
+      cpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        cpError.classList.add('hidden');
+        cpSuccess.classList.add('hidden');
+        if (cpNew.value !== cpConfirm.value) {
+          showFormError(cpError, 'New password and confirmation do not match.');
+          return;
+        }
+        try {
+          const result = await postJSON(portal.change, {
+            old_password: cpCurrent.value, new_password: cpNew.value,
+            confirm_password: cpConfirm.value
+          });
+          cpSuccess.textContent = result.message;
+          cpSuccess.classList.remove('hidden');
+          cpCurrent.value = '';
+          cpNew.value = '';
+          cpConfirm.value = '';
+          redirectTimeoutId = setTimeout(() => {
+            switchPrimaryView('dashboard');
+            showToast({title:'Password updated', detail:result.message});
+          }, 1100);
+        } catch (error) {
+          showFormError(cpError, error);
+        }
+      });
+
+
+      // Logout uses the CSRF-protected Django POST form above; never fake a
+      // logout by merely hiding the dashboard in JavaScript.
+
+      // The browser's back/forward cache can restore an old authenticated DOM
+      // even after Django has destroyed the login session. Hide private views
+      // before a history snapshot can be taken, and re-enter via the public
+      // landing page when a saved page is restored.
+      window.addEventListener('pagehide', () => {
+        dashboardView.classList.add('hidden');
+        changePasswordView.classList.add('hidden');
+      });
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          dashboardView.classList.add('hidden');
+          changePasswordView.classList.add('hidden');
+          // A full navigation rechecks Django's current session state.
+          window.location.replace('{% url "home" %}');
+        }
+      });
+
+      // Initial view: restore the correct visual screen on direct URL loads.
+      const pathname = window.location.pathname;
+      if (pathname.startsWith('/teachers/dashboard/') || pathname.startsWith('/teachers/change-password/')) {
+        enterDashboard().then(() => {
+          if (pathname.startsWith('/teachers/change-password/')) {
+            switchPrimaryView('change-password');
+          }
+        }).catch(() => {
+          switchPrimaryView('landing');
+          openModal();
+        });
+      } else if (pathname === '/login/' || pathname.endsWith('/forgot-password/') ||
+                 pathname.endsWith('/forgot-password/verify/')) {
+        openModal();
+        if (pathname.endsWith('/forgot-password/verify/')) showView('reset');
+        else if (pathname.endsWith('/forgot-password/')) showView('forgot');
+      }
+
+
+      // Display a one-time confirmation after Django has actually logged out.
+      // Keep the URL clean so refresh/back does not replay the message.
+      if (new URLSearchParams(window.location.search).get('logged_out') === '1') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        showToast({
+          title: 'Logged out successfully',
+          detail: 'Your session has ended securely.'
+        });
+      }
+
+      document.getElementById('dash-brand-btn').addEventListener('click', () => {
+        renderDashboard();
+      });
+    });
+  </script>
+</body>
+</html>
